@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0">
+    <channel>
+        <title>Met Office warnings for UK</title>
+        <link>https://www.metoffice.gov.uk/weather/warnings-and-advice/uk-warnings</link>
+        <description>Weather warnings of severe and extreme weather from the Met Office</description>
+        <language>en-gb</language>
+        <copyright>(c) Crown copyright</copyright>
+        <pubDate>Sat, 12 Dec 2026 10:00:51 GMT</pubDate>
+        <dc:creator>webteam@metoffice.gov.uk</dc:creator>
+        <!-- Invented for tests: the feed was empty when this was saved. -->
+        <item>
+            <title>Yellow warning of wind affecting Kent</title>
+            <link>https://www.metoffice.gov.uk/weather/warnings-and-advice/uk-warnings#made-up-1</link>
+            <description>Strong winds may cause disruption.</description>
+            <guid isPermaLink="false">made-up-wind-kent</guid>
+            <pubDate>Sat, 12 Dec 2026 10:00:00 GMT</pubDate>
+        </item>
+    </channel>
+</rss>

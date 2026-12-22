@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motorway signs page prototypes</title>
+<meta name="claude:search" content="Clickable prototype of a website that shows England's motorway traffic read off the electronic motorway signs, in a printed road-atlas look with amber LED sign boards. Six screens: the live map, a hold-up with every sign warning about it, one stretch of motorway, problem areas league table, one sign's diary, and a replay of a day. History screens use clearly marked sample data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--paper:light-dark(#F3F0E6,#121A26);--panel:light-dark(#FBFAF5,#18222F);--ink:light-dark(#1B1E24,#E8ECF2);--muted:light-dark(#555B66,#A6B0BE);
+--rule:light-dark(#D9D4C4,#2A3646);--blue:light-dark(#1F4E9C,#6F9BE6);--red:light-dark(#C8102E,#FF6B7D);--slow:light-dark(#C25E00,#FFA24D);--hover:light-dark(#F1EEE3,#1F2B3A);--on:light-dark(#FBE3E6,#3A1E26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+header{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;padding:10px 16px;background:#1F4E9C;color:#fff}
+header .brand{font-weight:800;font-size:18px;color:#fff;text-decoration:none;display:flex;gap:10px;align-items:center}
+header .brand i{display:inline-block;width:26px;height:18px;background:#111;border:2px solid #6E747A;border-radius:2px;position:relative}
+header .brand i::after{content:"";position:absolute;inset:4px 4px;background:radial-gradient(circle,#FFB21E 1px,transparent 1.4px) 0 0/3px 3px}
+header nav{display:flex;gap:4px;flex-wrap:wrap}
+header nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:4px;font-weight:600;min-height:40px;display:flex;align-items:center}
+header nav a.on{background:#fff;color:#1F4E9C}
+header .status{margin-left:auto;font-size:13px;opacity:.9}
+.screen{display:none}.screen.on{display:block}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:calc(100dvh - 60px)}
+.map{position:relative;overflow:hidden;touch-action:none;cursor:grab;background:#CFE2E8}
+.map canvas{display:block;width:100%;height:100%}
+.zoom{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;gap:6px}
+.zoom button,.close,.btn{min-width:44px;height:44px;border:1px solid var(--rule);background:var(--panel);border-radius:6px;font-size:18px;font-weight:700;cursor:pointer;padding:0 12px}
+.legend{position:absolute;left:14px;bottom:14px;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:8px 12px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend b{display:inline-block;width:22px;height:6px;border-radius:3px}
+aside{background:var(--panel);border-left:1px solid var(--rule);overflow-y:auto;padding:18px 18px 40px}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.05;margin:0 0 6px;font-weight:800}
+h2{font-size:18px;margin:24px 0 6px;font-weight:800}
+.hint,.muted{color:var(--muted);font-size:14px;margin:0 0 8px}
+.sample{display:inline-block;font-size:12px;font-weight:700;color:#7A4B00;background:#F6D68F;border-radius:3px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.fig b{display:block;font-size:30px;line-height:1;font-weight:800}
+.fig span{font-size:13px;color:var(--muted)}
+.fig.q b{color:var(--red)}.fig.s b{color:var(--slow)}
+.item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--rule);background:none;padding:10px 4px;cursor:pointer;min-height:44px;text-decoration:none;color:inherit}
+.item:hover{background:var(--hover)}
+.item .n{flex:none;min-width:2.2em;text-align:right;font-weight:800;color:var(--red)}
+.item .k{font-weight:800;display:block}
+.item .t{display:block;color:var(--muted);font-size:13px}
+.chip{flex:none;font-size:12px;font-weight:800;padding:2px 8px;border-radius:10px;color:#fff}
+.chip.queue{background:var(--red)}.chip.slow{background:var(--slow)}.chip.incident{background:#6A3FB5}.chip.closed{background:#1B1E24}
+.page{max-width:100rem;margin:0 auto;padding:22px clamp(16px,4vw,48px) 60px}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.boards{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.boards figure{margin:0}
+.bbtn{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;background:none;border:0;padding:4px;cursor:pointer;border-radius:6px;max-width:100%}.bbtn:hover{background:var(--hover)}.bbtn canvas{max-width:100%;height:auto}.bbtn span{font-size:12px}
+.boards figcaption{font-size:12px;color:var(--muted);max-width:240px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:16px}
+.strip{display:flex;gap:2px;height:46px;align-items:stretch}
+.strip i{flex:1;border-radius:1px}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+.heat{display:grid;grid-template-columns:3em repeat(24,minmax(0,1fr));gap:2px;font-size:11px;color:var(--muted)}
+.heat i{aspect-ratio:1;border-radius:2px}
+.heat span{display:flex;align-items:center}
+svg.chart{width:100%;height:220px;display:block}
+.league .row{display:grid;grid-template-columns:2em minmax(0,13em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--rule);text-decoration:none;color:inherit;min-height:44px}
+.league .row:hover{background:var(--hover)}
+.league .bar{height:14px;background:var(--red);border-radius:2px}
+.league .row b{font-weight:800}
+.diary{display:grid;gap:10px}
+.diary .e{display:grid;grid-template-columns:4.5em auto minmax(0,1fr);gap:14px;align-items:center;border-bottom:1px solid var(--rule);padding:8px 0}
+.diary .e b{font-weight:800}
+.gantry canvas{width:100%;max-width:760px;height:auto;display:block}
+.replaybar{position:absolute;left:14px;right:14px;bottom:14px;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:10px 14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.replaybar input{flex:1;min-width:200px;accent-color:#1F4E9C;height:44px}
+.replaybar .clock{font-size:28px;font-weight:800;min-width:3.2em}
+.hovercard{position:absolute;pointer-events:none;display:none;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:8px;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:340px;font-size:13px}.hovercard canvas{display:block;max-width:100%;height:auto;margin-bottom:4px}
+.pop{position:absolute;left:50%;top:16px;transform:translateX(-50%);width:min(700px,calc(100% - 24px));background:var(--panel);border:1px solid var(--rule);border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.25);padding:12px;display:none}
+.pop.on{display:block}
+.pop canvas{display:block;width:100%;height:auto}
+.pop .row{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:8px;flex-wrap:wrap}
+footer{padding:14px 16px;font-size:13px;color:var(--muted);border-top:1px solid var(--rule);background:var(--panel)}
+@media(max-width:860px){
+ .mapwrap{grid-template-columns:1fr;grid-template-rows:62vh auto;height:auto}
+ aside{border-left:0;border-top:1px solid var(--rule)}
+ .cols{grid-template-columns:1fr}
+ header .status{margin-left:0;width:100%}
+ .league .row{grid-template-columns:1.6em minmax(0,1fr) 4.5em}.league .bar{grid-column:2/4}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="#live"><i></i>England's motorway signs</a>
+ <nav><a href="#live" data-nav="live">Live map</a><a href="#problems" data-nav="problems">Problem areas</a><a href="#replay" data-nav="replay">Replay a day</a></nav>
+ <span class="status" id="status">Loading…</span>
+</header>
+
+<section class="screen" id="s-live">
+ <div class="mapwrap">
+  <div class="map" id="m-live"><canvas></canvas>
+   <div class="zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button></div>
+   <div class="legend"><span style="color:var(--muted)">Zoom in to see every sign. Hover or click one to read it.</span><span><b style="background:var(--red)"></b>Queue</span><span><b style="background:var(--slow)"></b>Slow or delays</span><span><b style="background:#6A3FB5"></b>Incident</span><span><b style="background:#1F4E9C"></b>Clear</span></div>
+   <div class="hovercard" id="hc" aria-hidden="true"></div>
+   <div class="pop" id="pop"><canvas></canvas><div class="row"><div><b id="pwhere"></b><div class="muted" id="pmeta"></div></div><div style="display:flex;gap:8px"><a class="btn" id="pdiary" href="#">This sign's diary</a><button class="close" id="pclose" aria-label="Close">×</button></div></div></div>
+  </div>
+  <aside>
+   <h1>Right now</h1>
+   <p class="hint" id="nowline"></p>
+   <div class="figs"><div class="fig q"><b id="fq">–</b><span>signs warning of queues</span></div><div class="fig s"><b id="fs">–</b><span>delays or slow traffic</span></div><div class="fig"><b id="fi">–</b><span>incidents reported</span></div></div>
+   <div id="inview"></div>
+   <h2>Where there's trouble</h2><p class="hint">Stretches whose signs warn of queues or incidents now. Pick one to see its day.</p><div id="worst"></div>
+   <h2>Hold-ups signs are warning about</h2><p class="hint">Pick one to see every sign in the country warning about it.</p><div id="refs"></div>
+  </aside>
+ </div>
+</section>
+
+<section class="screen" id="s-holdup">
+ <div class="mapwrap">
+  <div class="map" id="m-holdup"><canvas></canvas><div class="zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button></div></div>
+  <aside id="holdup"></aside>
+ </div>
+</section>
+
+<section class="screen" id="s-stretch"><div class="page" id="stretch"></div></section>
+
+<section class="screen" id="s-problems"><div class="page">
+ <h1>Where England's motorways queue most</h1>
+ <p class="muted">Hours with queue warnings on each stretch, last 30 days.<span class="sample">Sample data</span></p>
+ <div class="cols"><div class="league" id="league"></div><div class="card" style="padding:0;overflow:hidden"><div class="map" id="m-problems" style="height:min(70vh,640px)"><canvas></canvas></div></div></div>
+</div></section>
+
+<section class="screen" id="s-sign"><div class="page" id="sign"></div></section>
+
+<section class="screen" id="s-replay">
+ <div class="mapwrap">
+  <div class="map" id="m-replay"><canvas></canvas>
+   <div class="zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button></div>
+   <div class="replaybar"><button class="btn" id="play" aria-label="Play">▶</button><span class="clock" id="clock">00:00</span><input type="range" id="slider" min="0" max="1439" value="420" aria-label="Time of day"><button class="btn" id="speed">8×</button></div>
+  </div>
+  <aside><h1>Monday 14 December</h1><p class="muted">Watch the day unfold.<span class="sample">Sample day</span></p>
+   <div class="figs"><div class="fig q"><b id="rq">–</b><span>queue warnings</span></div><div class="fig s"><b id="rs">–</b><span>delays</span></div><div class="fig"><b id="rl">–</b><span>signs lit</span></div></div>
+   <h2>Lit at this moment</h2><div id="rlist"></div>
+   <p class="note muted" style="margin-top:20px">Built from the real 15:53 snapshot: each sign's real message and the time it was set, with invented on and off times around it to show how replay would look.</p>
+  </aside>
+ </div>
+</section>
+
+<footer>Prototype for review. Live screens use real National Highways snapshots from 14 December 2026, 15:53. Screens marked sample use invented history. Powered by National Highways' Transport Data Feeds. Roads © OpenStreetMap contributors. Coastline © Natural Earth. Lettering: public-domain X11 6×10 font. <a href="https://bromputers.co.uk">Website built and run by Bromputers</a></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SYM='\u0001',TRI=[0,4,4,10,10,17,31,0,0];
+const prep=l=>l.replace(/\[[a-z]+\d+\]/gi,SYM).replace(/\s+$/,'');
+const plain=l=>l.replace(/\[[a-z]+\d+\]/gi,'').replace(/\s+/g,' ').trim();
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const hhmm=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(Math.floor(m%60)).padStart(2,'0');
+let D,S,K=Math.cos(52.5*Math.PI/180);
+const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const pal=()=>dark()?{sea:'#0D1520',eng:'#1A2433',oth:'#151E2A',coast:'#2E3D52',road:'#6F9BE6',aroad:'#5FB98A',casing:'#0D1520',dot:'#4A5A70',red:'#FF6B7D',slow:'#FFA24D',inc:'#B48CFF',ink:'#E8ECF2',post:'#8A939D',minor:'#9C8466'}
+:{sea:'#CFE2E8',eng:'#F3F0E6',oth:'#E7E3D6',coast:'#9FB8C2',road:'#1F4E9C',aroad:'#2E7D4F',casing:'#FFFFFF',dot:'#9AA3B0',red:'#C8102E',slow:'#C25E00',inc:'#6A3FB5',ink:'#1B1E24',post:'#5F666D',minor:'#B07A4A'};
+// seeded random
+const rng=seed=>{let h=2166136261;for(const c of String(seed))h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h+=0x6D2B79F5;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}};
+
+/* message classes */
+function cls(lines){const t=plain(lines.join(' ')).toUpperCase();if(!t)return'';
+ if(/CLOSED/.test(t))return'closed';if(/QUEUE/.test(t))return'queue';
+ if(/DEBRIS|FIRE|STRANDED|INCIDENT|ACCIDENT|BROKEN DOWN|ANIMAL|PEDESTRIAN|BLOCKED/.test(t))return'incident';
+ if(/CONGESTION|DELAY|SLOW/.test(t))return'slow';if(/\d+\s*MINS/.test(t))return'times';return'info'}
+const SEV={queue:3,closed:3,incident:2,slow:1};
+function stretchOf(s){const m=s.desc.match(/^(\S+) (\S+) between J(\w+) and J(\w+)/);if(!m)return null;return{road:m[1],dir:m[2],a:m[3],b:m[4],key:`${m[1].replace('A1M','A1(M)')} J${m[3]}-J${m[4]}`}}
+
+/* the sign */
+function glyph(c){return c===SYM?TRI:(D.font[c]||D.font['?']||TRI)}
+function dims(s,p){const mw=s.cols*6-1,mh=s.rows*10-1,pad=3,bd=Math.max(3,p*2.2);return{mw,mh,pad,bd,w:Math.round((mw+pad*2)*p+bd*2),h:Math.round((mh+pad*2)*p+bd*2)}}
+const cache=new Map();
+function signImg(s,p,big,lines){lines=lines||s.lines;const key=s.id+'|'+p+'|'+(big?1:0)+'|'+lines.join('/');if(cache.has(key))return cache.get(key);
+ const d=dims(s,p),c=document.createElement('canvas'),r=big?(devicePixelRatio||1):1;c.width=d.w*r;c.height=d.h*r;const g=c.getContext('2d');g.scale(r,r);
+ g.fillStyle='#5B6168';g.fillRect(0,0,d.w,d.h);g.fillStyle='#7D848B';g.fillRect(0,0,d.w,Math.max(1.5,d.bd*.45));g.fillStyle='#43484E';g.fillRect(0,d.h-Math.max(1.5,d.bd*.4),d.w,Math.max(1.5,d.bd*.4));
+ g.fillStyle='#090909';g.fillRect(d.bd,d.bd,d.w-2*d.bd,d.h-2*d.bd);
+ const ox=d.bd+d.pad*p+p/2,oy=d.bd+d.pad*p+p/2,rad=p*.36;
+ if(p>=2.2){g.fillStyle='#211C14';for(let y=0;y<d.mh;y++)for(let x=0;x<d.mw;x++){g.beginPath();g.arc(ox+x*p,oy+y*p,rad*.9,0,7);g.fill()}}
+ if(big){g.shadowColor='rgba(255,170,30,.8)';g.shadowBlur=p*1.4}
+ g.fillStyle='#FFB21E';
+ lines.map(prep).slice(0,s.rows).forEach((l,li)=>{const t=[...l.trim()].slice(0,s.cols),st=Math.floor((s.cols-t.length)/2);
+  t.forEach((ch,ci)=>{const gl=glyph(ch);for(let y=0;y<9;y++){const row=gl[y];if(!row)continue;for(let x=0;x<5;x++)if(row&(16>>x)){const X=ox+((st+ci)*6+x)*p,Y=oy+(li*10+y)*p;
+   if(p<2.2)g.fillRect(X-p*.42,Y-p*.42,p*.84,p*.84);else{g.beginPath();g.arc(X,Y,rad,0,7);g.fill()}}}})});
+ cache.set(key,c);if(cache.size>1500)cache.delete(cache.keys().next().value);return c}
+function boardEl(s,p,lines,label){const src=signImg(s,p,false,lines),c=document.createElement('canvas');c.width=src.width;c.height=src.height;c.getContext('2d').drawImage(src,0,0);c.setAttribute('role','img');c.setAttribute('aria-label',label||plain((lines||s.lines).join(' / '))||'Blank sign');return c}
+function gantry(canvas,s,width,lines){const d0=dims(s,1),p=Math.max(2,Math.min(7,(width-40)/d0.w)),d=dims(s,p),img=signImg(s,p,true,lines);
+ const gw=Math.min(width,d.w+60),gh=d.h+Math.max(26,p*8),r=devicePixelRatio||1;canvas.width=gw*r;canvas.height=gh*r;canvas.style.width=gw+'px';canvas.style.height=gh+'px';
+ const g=canvas.getContext('2d');g.scale(r,r);g.fillStyle=dark()?'#1C2633':'#DCE4EA';g.fillRect(0,0,gw,gh);const bx=(gw-d.w)/2,by=Math.max(14,p*4);
+ g.fillStyle='#4A5057';g.fillRect(0,by-p*2.5,gw,p*2.5);g.fillRect(0,by+d.h,gw,p*1.5);g.fillStyle='#3D4248';for(const lx of[bx+d.w*.2,bx+d.w*.8])g.fillRect(lx-p*.8,by-p*2.5,p*1.6,p*2.5);
+ g.drawImage(img,bx,by,d.w,d.h);g.fillStyle=dark()?'#2A3543':'#B9C3CB';g.fillRect(0,gh-Math.max(6,p*1.5),gw,Math.max(6,p*1.5))}
+
+/* a map */
+function MapView(el,opt){const cv=el.querySelector('canvas'),ctx=cv.getContext('2d');let W=0,H=0,dpr=1,v={cx:-1.55,cy:52.75,k:120},hits=[];const m={el,opt,v};
+ const px=(lon,lat)=>[(lon-v.cx)*K*v.k+W/2,(v.cy-lat)*v.k+H/2];
+ m.fitAll=()=>{v.cx=-1.55;v.cy=52.75;v.k=Math.min(H/6.4,W/(6.2*K));m.draw()};
+ m.fitTo=(pts,cap)=>{if(!pts.length)return;let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const[x,y]of pts){a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);d=Math.max(d,y)}
+  v.cx=(a+b)/2;v.cy=(c+d)/2;v.k=Math.min(cap||14000,Math.max(120,Math.min((H-120)/Math.max(d-c,.05),(W-80)/(Math.max(b-a,.05)*K))));m.draw()};
+ m.resize=()=>{const r=el.getBoundingClientRect();if(!r.width)return;const first=!W;dpr=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;if(first&&opt.fit)opt.fit(m);else m.draw()};
+ m.draw=()=>{if(!W||!D)return;const P=pal(),st=opt.state();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=P.sea;ctx.fillRect(0,0,W,H);hits=[];
+  for(const[n,rings]of Object.entries(D.outline)){ctx.fillStyle=n==='England'?P.eng:P.oth;ctx.strokeStyle=P.coast;ctx.lineWidth=1;for(const ring of rings){ctx.beginPath();ring.forEach(([x,y],i)=>{const[p,q]=px(x,y);i?ctx.lineTo(p,q):ctx.moveTo(p,q)});ctx.closePath();ctx.fill();ctx.stroke()}}
+  const w=Math.max(2.2,Math.min(6,v.k/260));
+  if(D.roads){const R=D.roads,wd={m:w,t:v.k<700?1.1:Math.max(1.6,w*.7),p:Math.max(1,w*.4)},col={m:P.road,t:P.aroad,p:P.minor};ctx.lineCap='round';ctx.lineJoin='round';
+   for(const t of['p','t','m']){if(t==='p'&&v.k<450)continue;for(const pass of[0,1]){ctx.lineWidth=pass?wd[t]:wd[t]+(t==='m'||v.k>=700?2:0);ctx.strokeStyle=pass?col[t]:P.casing;ctx.globalAlpha=t!=='m'&&v.k<700?.55:1;ctx.beginPath();
+    for(const wy of R){if(wy[0]!==t)continue;const c=wy[2];let[x,y]=px(c[0],c[1]);ctx.moveTo(x,y);for(let k=2;k<c.length;k+=2){[x,y]=px(c[k],c[k+1]);ctx.lineTo(x,y)}}ctx.stroke()}}ctx.globalAlpha=1;
+   const ow=st.hot?w+7:w+(v.k<700?4:3);
+   for(const lvl of[1,2,3]){ctx.strokeStyle=lvl===3?P.red:lvl===2?P.inc:P.slow;ctx.lineWidth=ow;ctx.beginPath();
+    for(const wy of R){const c=wy[2];for(const[k,ids]of wy[3]){let m=0;for(const i of ids){m=Math.max(m,st.hot?(st.hot(i)?3:0):(SEV[st.cls[i]]||0))}if(m!==lvl)continue;ctx.moveTo(...px(c[2*k],c[2*k+1]));ctx.lineTo(...px(c[2*k+2],c[2*k+3]))}}ctx.stroke()}
+   if(v.k>900){ctx.font='700 11px Overpass,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';const jp=[];for(const[j,la,lo]of D.ojunc){const[p,q]=px(lo,la);if(p<-20||q<-20||p>W+20||q>H+20)continue;const tw=ctx.measureText(j).width+8;if(jp.some(r=>Math.abs(r[0]-p)<tw&&Math.abs(r[1]-q)<18))continue;jp.push([p,q]);ctx.fillStyle='#1B1E24';ctx.fillRect(p-tw/2,q-8,tw,16);ctx.fillStyle='#fff';ctx.fillText(j,p,q+1)}}}
+  else{  for(const pass of[0,1,2]){ctx.lineCap='round';for(const[i,j]of D.edges){const a=S[i],b=S[j];
+   if(pass===2){const c=Math.max(SEV[st.cls[i]]||0,SEV[st.cls[j]]||0);const x=st.thick&&st.thick(i,j);if(!c&&!x)continue;ctx.lineWidth=x?w+x:w+(v.k<700?5:3);ctx.strokeStyle=x?P.red:c===3?P.red:c===2?P.inc:P.slow}
+   else{ctx.lineWidth=pass?w:w+2.4;ctx.strokeStyle=pass?(/^A\d+$/.test(a.road)?P.aroad:P.road):P.casing}
+   ctx.beginPath();ctx.moveTo(...px(a.lon,a.lat));ctx.lineTo(...px(b.lon,b.lat));ctx.stroke()}}
+  if(v.k>900){ctx.font='700 11px Overpass,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';for(const js of Object.values(D.junc))for(const[j,[la,lo]]of Object.entries(js)){const[p,q]=px(lo,la);if(p<-20||q<-20||p>W+20||q>H+20)continue;const tw=ctx.measureText(j).width+8;ctx.fillStyle='#1B1E24';ctx.fillRect(p-tw/2,q-8,tw,16);ctx.fillStyle='#fff';ctx.fillText(j,p,q+1)}}}
+  if(st.ripple){const R=st.ripple;ctx.strokeStyle=P.red;ctx.globalAlpha=.7;ctx.lineWidth=1.6;ctx.setLineDash([5,4]);const tg=R.path.length?R.path[Math.floor(R.path.length/2)]:null;
+   if(tg){const[tx,ty]=px(tg[1],tg[0]);for(const i of R.signs){ctx.beginPath();ctx.moveTo(...px(S[i].lon,S[i].lat));ctx.lineTo(tx,ty);ctx.stroke()}}ctx.setLineDash([]);ctx.globalAlpha=1;
+   if(R.path.length>1){ctx.lineWidth=w+7;ctx.beginPath();R.path.forEach(([la,lo],i)=>{const[p,q]=px(lo,la);i?ctx.lineTo(p,q):ctx.moveTo(p,q)});ctx.stroke()}}
+  if(opt.signs===false)return;
+  // signs never cover the roads: small sign markers only; boards live in the panel, hover card and close-up
+  const far=v.k<700,mid=v.k<1300,vis=[];
+  S.forEach((s,i)=>{const L=st.lines(i),[x,y]=px(s.lon,s.lat);if(x<-10||y<-10||x>W+10||y>H+10)return;
+   if(!L||!L.length){if(v.k>1300){ctx.fillStyle=P.dot;ctx.fillRect(x-1.2,y-1.2,2.4,2.4)}return}
+   const on=st.focus?st.focus.has(i):false,c=st.cls[i];
+   if(st.focus&&!on){if(v.k>500){ctx.fillStyle=P.dot;ctx.fillRect(x-1.2,y-1.2,2.4,2.4)}return}
+   if(!on&&far)return;if(!on&&mid&&!SEV[c])return;vis.push(i);
+   const w2=on?7:mid?4:5,h2=on?5:mid?3:3.6;ctx.fillStyle='#111';ctx.fillRect(x-w2-1,y-h2-1,2*w2+2,2*h2+2);
+   ctx.fillStyle=SEV[c]?(c==='slow'?P.slow:c==='incident'?P.inc:P.red):'#FFB21E';ctx.fillRect(x-w2,y-h2,2*w2,2*h2);
+   if(on){ctx.strokeStyle=P.ink;ctx.lineWidth=2;ctx.strokeRect(x-w2-3,y-h2-3,2*w2+6,2*h2+6)}
+   hits.push([i,x-w2-6,y-h2-6,x+w2+6,y+h2+6])});
+  if(opt.onView)opt.onView(vis,v.k)};
+ const zoomAt=(f,x=W/2,y=H/2)=>{const lon=v.cx+(x-W/2)/(K*v.k),lat=v.cy-(y-H/2)/v.k;v.k=Math.min(20000,Math.max(60,v.k*f));v.cx=lon-(x-W/2)/(K*v.k);v.cy=lat+(y-H/2)/v.k;m.draw()};
+ el.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>zoomAt(b.dataset.z==='in'?1.6:1/1.6));
+ cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+ const pts=new globalThis.Map();let moved=0,pinch=0;
+ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0});
+ cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId)){if(e.pointerType==='mouse'&&opt.hover){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let hit=-1;for(let k=hits.length-1;k>=0;k--){const[i,a,b,c,d]=hits[k];if(x>=a&&x<=c&&y>=b&&y<=d){hit=i;break}}opt.hover(hit,x,y)}return}const[ox,oy]=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch){const r=cv.getBoundingClientRect();zoomAt(d/pinch,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top)}pinch=d;moved=9;return}
+  const dx=e.clientX-ox,dy=e.clientY-oy;moved+=Math.abs(dx)+Math.abs(dy);v.cx-=dx/(K*v.k);v.cy+=dy/v.k;m.draw()});
+ cv.addEventListener('pointerup',e=>{if(pts.has(e.pointerId)&&moved<6&&pts.size===1&&opt.pick){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;for(let k=hits.length-1;k>=0;k--){const[i,a,b,c,d]=hits[k];if(x>=a&&x<=c&&y>=b&&y<=d){opt.pick(i);break}}}pts.delete(e.pointerId);if(pts.size<2)pinch=0});
+ cv.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);pinch=0});
+ const ro=new ResizeObserver(()=>m.resize());ro.observe(el);return m}
+
+/* sample history helpers (invented, labelled on screen) */
+function dayProfile(key,weekday=0){const r=rng(key),busy=.5+r();return Array.from({length:96},(_,q)=>{const h=q/4,am=Math.exp(-((h-8)**2)/1.6),pm=Math.exp(-((h-17.2)**2)/2.2)*(1+weekday*.15),noise=r()*.35;return Math.min(1,(am*.9+pm)*busy*.9+noise*(h>6&&h<20?.5:.12))})}
+const stateOf=x=>x>.78?'queue':x>.5?'slow':'';
+
+let LIVE={cls:[]},maps={};
+function build(){
+ S=D.signs;LIVE.cls=S.map(s=>cls(s.lines));
+ // live figures
+ const n=c=>LIVE.cls.filter(x=>x===c).length;$('fq').textContent=n('queue');$('fs').textContent=n('slow');$('fi').textContent=n('incident');
+ const t=new Date(D.pub);$('status').textContent=`Updated ${t.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})} from National Highways`;
+ $('nowline').textContent=`${S.filter(s=>s.lines.length).length.toLocaleString('en-GB')} of ${S.length.toLocaleString('en-GB')} signs are showing a message.`;
+ // stretches
+ const by={};S.forEach((s,i)=>{const st=stretchOf(s);if(!st)return;(by[st.key]=by[st.key]||{key:st.key,road:st.road,dir:st.dir,a:st.a,b:st.b,signs:[],score:0}).signs.push(i);by[st.key].score+=(SEV[LIVE.cls[i]]||0)});
+ window.__ST=by;
+ const worst=Object.values(by).filter(x=>x.score>=3).sort((a,b)=>b.score-a.score).slice(0,8);
+ $('worst').innerHTML=worst.map(x=>{const c=x.signs.map(i=>LIVE.cls[i]).sort((a,b)=>(SEV[b]||0)-(SEV[a]||0))[0];return`<a class="item" href="#stretch-${slug(x.key)}"><span class="chip ${c}">${c==='queue'?'Queue':c==='slow'?'Slow':c==='incident'?'Incident':'Closed'}</span><span><span class="k">${esc(x.key)} ${esc(x.dir)}</span><span class="t">${x.signs.filter(i=>SEV[LIVE.cls[i]]).length} signs warning</span></span></a>`}).join('');
+ $('refs').innerHTML=D.refs.slice(0,8).map((r,i)=>`<a class="item" href="#holdup-${i}"><span class="n">${r.signs.length}</span><span><span class="k">${esc(r.key.replace('A1M','A1(M)'))}</span><span class="t">${esc(plain(r.top))}</span></span></a>`).join('');
+ // maps
+ let focusLive=null;
+ let ivT=0;maps.live=MapView($('m-live'),{state:()=>({cls:LIVE.cls,lines:i=>S[i].lines,focus:focusLive}),fit:m=>m.fitAll(),pick:i=>openPop(i),
+  hover:(i,x,y)=>{const hc=$('hc');if(i<0){hc.style.display='none';return}hc.innerHTML='';hc.appendChild(boardEl(S[i],1.8));hc.appendChild(Object.assign(document.createElement('div'),{textContent:S[i].desc}));hc.style.display='block';const W0=$('m-live').clientWidth;hc.style.left=Math.min(x+16,W0-hc.offsetWidth-8)+'px';hc.style.top=Math.max(8,y-hc.offsetHeight-12)+'px'},
+  onView:(vis,k)=>{clearTimeout(ivT);ivT=setTimeout(()=>{const el=$('inview');if(k<1300||!vis.length){el.innerHTML='';return}
+   const list=vis.slice().sort((a,b)=>(SEV[LIVE.cls[b]]||0)-(SEV[LIVE.cls[a]]||0)).slice(0,10);el.innerHTML=`<h2>Signs in this view</h2><p class="hint">${vis.length} lit. Most serious first. Click one for the close-up.</p><div class="boards" id="ivb"></div>`;
+   const b=$('ivb');for(const i of list){const f=document.createElement('button');f.className='bbtn';f.setAttribute('aria-label',S[i].desc);f.appendChild(boardEl(S[i],1.6));f.appendChild(Object.assign(document.createElement('span'),{className:'muted',textContent:S[i].desc}));f.onclick=()=>openPop(i);f.onmouseenter=()=>{focusLive=new Set([i]);maps.live.draw()};f.onmouseleave=()=>{if(!$('pop').classList.contains('on')){focusLive=null;maps.live.draw()}};b.appendChild(f)}},150)}});
+ let RH=null;maps.holdup=MapView($('m-holdup'),{state:()=>({cls:LIVE.cls,lines:i=>S[i].lines,focus:RH?new Set(RH.signs):null,ripple:RH}),fit:m=>{if(RH)fitRipple()},pick:i=>location.hash='sign-'+slug(S[i].id)});
+ function fitRipple(){maps.holdup.fitTo(RH.signs.map(i=>[S[i].lon,S[i].lat]).concat(RH.path.map(([a,b])=>[b,a])),420)}
+ window.__showHoldup=i=>{RH=D.refs[i];renderHoldup(i);requestAnimationFrame(()=>{maps.holdup.resize();fitRipple()})};
+ // problems
+ const lg=Object.values(by).map(x=>{const r=rng('lg'+x.key);const busy=x.signs.length*(['M25','M60','M6','M1','M62'].includes(x.road)?1.8:1)*(.4+r());return{...x,h:Math.round(busy*3.1)}}).sort((a,b)=>b.h-a.h).slice(0,14);
+ const top=lg[0].h;$('league').innerHTML=lg.map((x,i)=>`<a class="row" href="#stretch-${slug(x.key)}"><span class="muted">${i+1}</span><span><b>${esc(x.key)}</b> <span class="muted">${esc(x.dir)}</span></span><span class="bar" style="width:${Math.round(x.h/top*100)}%"></span><span><b>${x.h} h</b></span></a>`).join('');
+ const lgSet=new Set(lg.flatMap(x=>x.signs));
+ maps.problems=MapView($('m-problems'),{signs:false,state:()=>({cls:[],lines:()=>null,hot:i=>lgSet.has(i),thick:(i,j)=>lgSet.has(i)&&lgSet.has(j)&&S[i].road===S[j].road?6:0}),fit:m=>m.fitAll()});
+ // replay
+ const R0=new Date(D.pub);const pubMin=R0.getHours()*60+R0.getMinutes();
+ const iv=S.map((s,i)=>{if(!s.lines.length)return null;const r=rng('rp'+s.id),set=new Date(s.t),sm=set.getHours()*60+set.getMinutes()+(set.toDateString()===R0.toDateString()?0:-600);
+  if(LIVE.cls[i]==='times')return[360,1320];const len=20+r()*160;return[Math.max(0,Math.min(sm,pubMin-5)),Math.max(pubMin+5,sm+len)]});
+ // extra morning-peak queues (sample)
+ const morning=S.map((s,i)=>{const r=rng('am'+s.id);return!s.lines.length&&r()<.05&&['M25','M60','M6','M1','M62','M4','M5'].includes(s.road)?[400+r()*80,460+r()*120]:null});
+ let T=420;const linesAt=i=>{const a=iv[i];if(a&&T>=a[0]&&T<=a[1])return S[i].lines;const b=morning[i];if(b&&T>=b[0]&&T<=b[1])return['QUEUE','CAUTION'];return null};
+ const clsAt=()=>S.map((s,i)=>{const L=linesAt(i);return L?cls(L):''});let RC=clsAt();
+ maps.replay=MapView($('m-replay'),{state:()=>({cls:RC,lines:linesAt}),fit:m=>m.fitAll(),pick:i=>location.hash='sign-'+slug(S[i].id)});
+ const setT=x=>{T=x;$('slider').value=x;$('clock').textContent=hhmm(x);RC=clsAt();$('rq').textContent=RC.filter(c=>c==='queue').length;$('rs').textContent=RC.filter(c=>c==='slow').length;$('rl').textContent=RC.filter(Boolean).length;
+  const now=S.map((s,i)=>[i,RC[i]]).filter(([i,c])=>SEV[c]>=2).slice(0,8);$('rlist').innerHTML=now.map(([i])=>`<a class="item" href="#sign-${slug(S[i].id)}"><span><span class="k">${esc(plain(linesAt(i).join(' / ')))}</span><span class="t">${esc(S[i].desc)}</span></span></a>`).join('')||'<p class="muted">Quiet roads.</p>';maps.replay.draw()};
+ $('slider').oninput=e=>setT(+e.target.value);let playing=null,spd=8;
+ $('play').onclick=()=>{if(playing){clearInterval(playing);playing=null;$('play').textContent='▶';return}$('play').textContent='❚❚';playing=setInterval(()=>setT((T+spd/4)%1440),250/4)};
+ $('speed').onclick=()=>{spd=spd===8?32:spd===32?2:8;$('speed').textContent=spd+'×'};setT(Math.min(1439,pubMin));
+ window.__setT=setT;
+ // popup
+ function openPop(i){const s=S[i];$('pop').classList.add('on');gantry($('pop').querySelector('canvas'),s,$('pop').clientWidth-24);$('pwhere').textContent=s.desc;
+  $('pmeta').textContent=`Set at ${new Date(s.t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}. Sign ${s.id}.`;$('pdiary').href='#sign-'+slug(s.id);focusLive=new Set([i]);maps.live.draw()}
+ $('pclose').onclick=()=>{$('pop').classList.remove('on');focusLive=null;maps.live.draw()};
+}
+
+function renderHoldup(i){const R=D.refs[i],r=rng('fc'+R.key),grow=r()>.3,mins=Math.round(5+r()*12);
+ const el=$('holdup');el.innerHTML=`<p class="muted" style="margin:0"><a href="#live">← Live map</a></p><h1>${esc(R.key.replace('A1M','A1(M)'))}</h1>
+ <p style="margin:0 0 6px"><b>${R.signs.length} signs</b> are warning drivers about this stretch, some of them ${Math.round(R.signs.reduce((m,j)=>Math.max(m,Math.hypot((S[j].lon-(R.path[0]?R.path[0][1]:S[j].lon))*69*K,(S[j].lat-(R.path[0]?R.path[0][0]:S[j].lat))*69)),0))} miles away.</p>
+ <div class="card" style="margin:14px 0"><b>${grow?'The queue is growing':'The queue is steady'}</b><span class="sample">Sample estimate</span><p class="muted" style="margin:4px 0 0">${grow?`Queue warnings have spread back one junction in the last 12 minutes. At this rate it reaches the next junction in about ${mins} minutes.`:'Queue warnings have not spread in the last 20 minutes.'}</p></div>
+ <h2>What the signs say</h2><div class="boards" id="hb"></div><p class="hint" style="margin-top:10px">Click any sign on the map for its diary.</p>`;
+ const seen=new Set(),hb=$('hb');for(const j of R.signs){const k=plain(S[j].lines.join('/'));if(seen.has(k))continue;seen.add(k);const f=document.createElement('figure');f.appendChild(boardEl(S[j],1.6));const fc=document.createElement('figcaption');fc.textContent=S[j].desc;f.appendChild(fc);hb.appendChild(f);if(seen.size>=6)break}}
+
+function renderStretch(key){const x=Object.values(window.__ST).find(v=>slug(v.key)===key)||Object.values(window.__ST)[0];const prof=dayProfile(x.key),usual=dayProfile(x.key+'u').map(v=>v*.8);
+ const nowQ=new Date(D.pub),nq=nowQ.getHours()*4+Math.floor(nowQ.getMinutes()/15);const c=x.signs.map(i=>LIVE.cls[i]).sort((a,b)=>(SEV[b]||0)-(SEV[a]||0))[0]||'';
+ const jt=x.signs.find(i=>LIVE.cls[i]==='times');
+ const el=$('stretch');el.innerHTML=`<p class="muted" style="margin:0"><a href="#live">← Live map</a> · <a href="#problems">Problem areas</a></p>
+ <h1>${esc(x.key)} ${esc(x.dir)}</h1><p class="muted">${x.signs.length} signs on this stretch. ${c?`Right now the signs here warn of <b style="color:var(--${c==='slow'?'slow':'red'})">${c==='queue'?'a queue':c==='slow'?'slow traffic':c==='closed'?'a closure':'an incident'}</b>.`:'Right now the signs are quiet.'}</p>
+ <div class="cols"><div>
+  <h2>The signs here now</h2><div class="boards" id="sb"></div>
+  <h2>Today on this stretch<span class="sample">Sample data</span></h2><div class="card"><div class="strip" id="strip"></div><div class="axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div><p class="muted" style="margin:8px 0 0"><b style="color:var(--red)">■</b> queue warnings &nbsp; <b style="color:var(--slow)">■</b> slow or delays &nbsp; grey: not yet happened</p></div>
+ </div><div>
+  <h2>Journey time, today against a usual Monday<span class="sample">Sample data</span></h2><div class="card"><svg class="chart" id="jt" role="img" aria-label="Journey time today compared with usual"></svg></div>
+  <h2>A usual week<span class="sample">Sample data</span></h2><div class="card"><div class="heat" id="heat"></div><p class="muted" style="margin:8px 0 0">How often signs here warn of queues, by hour and day. Darker is more often.</p></div>
+ </div></div>`;
+ const sb=$('sb');const lit=x.signs.filter(i=>S[i].lines.length);(lit.length?lit:x.signs.slice(0,2)).slice(0,4).forEach(i=>{const f=document.createElement('figure');const a=document.createElement('a');a.href='#sign-'+slug(S[i].id);a.appendChild(boardEl(S[i],2));f.appendChild(a);const fc=document.createElement('figcaption');fc.textContent=`${S[i].id}, ${S[i].lines.length?'set '+new Date(S[i].t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'blank'}`;f.appendChild(fc);sb.appendChild(f)});
+ $('strip').innerHTML=prof.map((v,q)=>{const s=q>nq?'':stateOf(v);return`<i style="background:${q>nq?'var(--rule)':s==='queue'?'var(--red)':s==='slow'?'var(--slow)':'light-dark(#DCE6F2,#24324A)'}"></i>`}).join('');
+ const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];let h='<span></span>'+Array.from({length:24},(_,k)=>`<span style="justify-content:center">${k%6?'':k}</span>`).join('');
+ days.forEach((d,di)=>{const p=dayProfile(x.key+d,di===4?2:di>4?-3:0);h+=`<span>${d}</span>`+Array.from({length:24},(_,k)=>{const v=Math.max(0,Math.min(1,(p[k*4]+p[k*4+2])/2*(di>4?.5:1)));return`<i style="background:color-mix(in srgb,var(--red) ${Math.round(v*100)}%,transparent);outline:1px solid var(--rule)"></i>`}).join('')});$('heat').innerHTML=h;
+ const svg=$('jt'),draw=()=>{const W=svg.clientWidth,H=220,base=9,ys=v=>H-24-(v/30)*(H-40),xs=q=>36+q/95*(W-46);
+  const tl=prof.slice(0,nq+1).map((v,q)=>[xs(q),ys(base+v*18)]),ul=usual.map((v,q)=>[xs(q),ys(base+v*12)]);const pth=a=>a.map((p,k)=>(k?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  svg.innerHTML=`${[10,20,30].map(m=>`<line x1="36" x2="${W}" y1="${ys(m)}" y2="${ys(m)}" stroke="currentColor" opacity=".12"/><text x="0" y="${ys(m)+4}" font-size="12" fill="currentColor" opacity=".7">${m}m</text>`).join('')}
+  ${['00','06','12','18'].map((t,k)=>`<text x="${xs(k*24)}" y="${H-4}" font-size="12" fill="currentColor" opacity=".7">${t}:00</text>`).join('')}
+  <path d="${pth(ul)}" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="2" stroke-dasharray="5 4"/><path d="${pth(tl)}" fill="none" stroke="#C8102E" stroke-width="3"/>
+  <text x="${tl.at(-1)[0]+6}" y="${tl.at(-1)[1]}" font-size="13" font-weight="800" fill="#C8102E">today</text><text x="${xs(70)}" y="${ys(base+usual[70]*12)-8}" font-size="12" fill="currentColor" opacity=".7">usual</text>`};
+ draw();new ResizeObserver(draw).observe(svg);if(jt===undefined){}}
+
+function renderSign(key){const i=Math.max(0,S.findIndex(s=>slug(s.id)===key));const s=S[i],r=rng('d'+s.id),c=LIVE.cls[i];
+ const real=s.lines.length?s.lines:['',''];const t0=new Date(s.t);const now=t0.getHours()*60+t0.getMinutes();
+ const jt=/MINS/i.test(real.join(' '));const ents=[];let m=330;
+ while(m<now-20){const len=20+Math.floor(r()*70);const peak=m>420&&m<570||m>960;const L=jt?real.map(l=>l.replace(/(\d+)\s*(mins|MINS)/g,(a,n,u)=>`${Math.max(2,+n+Math.round((peak?r()*12:-r()*4)))} ${u}`)):peak&&r()>.4?['QUEUE','CAUTION']:r()>.6?['Report of','debris']:[];ents.push([m,L]);m+=len}
+ ents.push([now,real]);const changes=ents.length,litMin=ents.reduce((a,[mm,L],k)=>a+(L.length&&L.join('').trim()?((ents[k+1]?ents[k+1][0]:now+30)-mm):0),0);
+ const el=$('sign');el.innerHTML=`<p class="muted" style="margin:0"><a href="#live">← Live map</a>${stretchOf(s)?` · <a href="#stretch-${slug(stretchOf(s).key)}">${esc(stretchOf(s).key)}</a>`:''}</p>
+ <h1>${esc(s.desc)}</h1><p class="muted">Sign ${esc(s.id)}, ${s.rows} lines of ${s.cols} characters. ${s.lines.length?'Showing this since '+t0.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'.':'Blank right now.'}</p>
+ <div class="gantry"><canvas id="g"></canvas></div>
+ <div class="figs" style="max-width:640px"><div class="fig"><b>${changes}</b><span>messages today</span></div><div class="fig"><b>${Math.floor(litMin/60)}h ${litMin%60}m</b><span>lit today</span></div><div class="fig q"><b>${ents.filter(e=>cls(e[1])==='queue').length}</b><span>queue warnings</span></div></div>
+ <h2>What it has said today<span class="sample">Sample data, last entry real</span></h2><div class="diary" id="diary"></div>`;
+ gantry($('g'),s,Math.min(760,$('sign').clientWidth),real);
+ const dy=$('diary');ents.slice().reverse().forEach(([mm,L])=>{const row=document.createElement('div');row.className='e';row.innerHTML=`<b>${hhmm(mm)}</b>`;const box=document.createElement('div');box.appendChild(L.length&&L.join('').trim()?boardEl(s,1.5,L):Object.assign(document.createElement('span'),{className:'muted',textContent:'Blank'}));row.appendChild(box);const tx=document.createElement('span');tx.className='muted';tx.textContent=L.length?plain(L.join(' / ')):'Sign switched off';row.appendChild(tx);dy.appendChild(row)})}
+
+/* routing */
+function route(){if(!D)return;const h=location.hash.slice(1)||'live';let scr=h.split('-')[0];const arg=h.slice(scr.length+1);
+ if(!['live','holdup','stretch','problems','sign','replay'].includes(scr))scr='live';
+ document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on',e.id==='s-'+scr));
+ document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===scr||(scr==='holdup'&&a.dataset.nav==='live')));
+ if(scr==='holdup')window.__showHoldup(+arg||0);if(scr==='stretch')renderStretch(arg);if(scr==='sign')renderSign(arg);
+ const m=maps[scr];if(m)requestAnimationFrame(()=>m.resize());window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;build();route()});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>Object.values(maps).forEach(m=>m.draw()));
+new MutationObserver(()=>Object.values(maps).forEach(m=>m.draw())).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+</body>
+</html>

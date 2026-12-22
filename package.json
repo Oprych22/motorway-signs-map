@@ -1,0 +1,61 @@
+{
+  "name": "motorway-signs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "lint": "npm run lint:rest && npm run lint:page",
+    "lint:page": "eslint web e2e test/web playwright.config.ts",
+    "lint:rest": "eslint . --ignore-pattern 'web/**' --ignore-pattern 'e2e/**' --ignore-pattern 'test/web/**' --ignore-pattern playwright.config.ts",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p web && tsc --noEmit -p e2e",
+    "check": "npm run lint && npm run typecheck && npm test",
+    "e2e": "playwright test",
+    "e2e:container": "scripts/e2e-container.sh",
+    "dev:web": "npm run recorded-signs && vite web",
+    "build:web": "vite build web",
+    "home-preview": "npm run recorded-signs && npm run build:web && TILES=$(node -p 'require(\"./data/tiles.json\").file') docker compose -f tools/home-preview/compose.yml up -d",
+    "recorded-signs": "tsx scripts/recorded-signs.ts",
+    "messages": "tsx scripts/messages.ts",
+    "history": "tsx scripts/history.ts",
+    "issues": "tsx scripts/issues.ts",
+    "roadworks": "tsx scripts/roadworks.ts",
+    "synth": "cdk synth --quiet --context synthOnly=true && cdk list"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@fontsource/overpass": "^5.3.1",
+    "@mapbox/vector-tile": "^3.0.0",
+    "@playwright/test": "^1.66.0",
+    "@types/aws-lambda": "^8.10.165",
+    "@types/node": "^24.19.5",
+    "aws-cdk": "^2.1150.0",
+    "aws-cdk-lib": "^2.279.0",
+    "aws-sdk-client-mock": "^4.1.0",
+    "constructs": "^10.8.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "jsdom": "^31.3.0",
+    "maplibre-gl": "^6.22.0",
+    "pbf": "^5.2.1",
+    "pmtiles": "^4.5.0",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@aws-sdk/client-athena": "^3.1194.0",
+    "@aws-sdk/client-dynamodb": "^3.1190.0",
+    "@aws-sdk/client-s3": "^3.1190.0",
+    "@aws-sdk/client-sqs": "^3.1195.0",
+    "@aws-sdk/client-ssm": "^3.1190.0",
+    "@aws-sdk/lib-dynamodb": "^3.1190.0",
+    "fast-xml-parser": "^5.12.1"
+  }
+}

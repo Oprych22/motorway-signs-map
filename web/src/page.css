@@ -1,0 +1,1630 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f3f0e6, #121a26);
+  --panel: light-dark(#fbfaf5, #18222f);
+  --ink: light-dark(#1b1e24, #e8ecf2);
+  --muted: light-dark(#555b66, #a6b0be);
+  --rule: light-dark(#d9d4c4, #2a3646);
+  --link: light-dark(#1f4e9c, #6f9be6);
+  --sea: light-dark(#cfe2e8, #0d1520);
+  --sky: light-dark(#dce4ea, #1c2633);
+  --motorway: #1f4e9c;
+  --trunk: #2e7d4f;
+  --alert: #c8102e;
+  /* The trouble bands: lighter by night, as on the map (DESIGN.md). */
+  --band: light-dark(#c8102e, #e8394f);
+  --amber: #ffb21e;
+  --sign: #111111;
+}
+
+[data-theme='day'] {
+  color-scheme: light;
+}
+
+[data-theme='night'] {
+  color-scheme: dark;
+}
+
+/* Browsers from before light-dark() (Chrome 123) get the day colours, or the night ones below. */
+@supports not (color: light-dark(#000, #fff)) {
+  :root {
+    --paper: #f3f0e6;
+    --panel: #fbfaf5;
+    --ink: #1b1e24;
+    --muted: #555b66;
+    --rule: #d9d4c4;
+    --link: #1f4e9c;
+    --sea: #cfe2e8;
+    --sky: #dce4ea;
+    --band: #c8102e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='day']) {
+      --paper: #121a26;
+      --panel: #18222f;
+      --ink: #e8ecf2;
+      --muted: #a6b0be;
+      --rule: #2a3646;
+      --link: #6f9be6;
+      --sea: #0d1520;
+      --sky: #1c2633;
+      --band: #e8394f;
+    }
+  }
+  :root[data-theme='night'] {
+    --paper: #121a26;
+    --panel: #18222f;
+    --ink: #e8ecf2;
+    --muted: #a6b0be;
+    --rule: #2a3646;
+    --link: #6f9be6;
+    --sea: #0d1520;
+    --sky: #1c2633;
+    --band: #e8394f;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.4 Overpass, system-ui, sans-serif;
+}
+
+/* Phones hide and show their address bar; the page follows it where the browser can say so. */
+@supports (height: 100dvh) {
+  body {
+    height: 100dvh;
+  }
+}
+
+a {
+  color: var(--link);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  padding: 0.5rem clamp(0.75rem, 2vw, 1.5rem);
+  background: var(--motorway);
+  color: #ffffff;
+}
+
+.mark {
+  width: 2rem;
+  flex: none;
+}
+
+h1,
+.name {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+header p {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+header a {
+  color: inherit;
+}
+
+.name {
+  text-decoration: none;
+}
+
+header nav {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0 0.5rem;
+}
+
+header nav a {
+  padding: 0.35rem 0 0.15rem;
+  border-bottom: 3px solid transparent;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+header nav a[aria-current] {
+  border-color: currentColor;
+}
+
+header a:hover {
+  text-decoration: underline;
+}
+
+header a:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* The colours of the signs themselves: the one thing on the bar that must not be missed. */
+#recorded,
+#traffic-age,
+#age:is([data-state='late'], [data-state='offline']):not(:empty) {
+  padding: 0.2rem 0.5rem 0.1rem;
+  background: var(--sign);
+  font-weight: 600;
+}
+
+#recorded {
+  color: var(--amber);
+}
+
+#traffic-age,
+#age:is([data-state='late'], [data-state='offline']):not(:empty) {
+  border-left: 5px solid var(--alert);
+}
+
+/* The past cannot pass for now: the whole bar is black, as nothing else on the page is. */
+header {
+  transition: background-color 0.2s;
+}
+
+[data-replay] header {
+  background: var(--sign);
+}
+
+[data-replay] #age {
+  color: var(--amber);
+  font-weight: 600;
+}
+
+#theme {
+  order: 1;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.35rem -0.6rem -0.35rem auto;
+  padding: 0.7rem;
+  border: 0;
+  background: none;
+}
+
+/* Without JavaScript it can do nothing: theme.ts sets data-to. */
+#theme:not([data-to]) {
+  visibility: hidden;
+}
+
+/* Both bars are the same blue by day and by night, and the usual blue outline would not show on it. */
+#menu:focus-visible,
+#theme:focus-visible {
+  outline-color: #ffffff;
+  outline-offset: -5px;
+}
+
+#menu {
+  display: none;
+}
+
+/* Large phones: the page one is on is in its heading, or is the map itself. */
+@media (max-width: 42rem) {
+  header {
+    column-gap: 0.5rem;
+  }
+
+  header nav {
+    gap: 1rem;
+    margin: 0 0.25rem;
+  }
+
+  header nav a[aria-current] {
+    display: none;
+  }
+}
+
+/* Phones: one line, with the pages behind a button. Only a warning gets a second line: it must not be cut or missed. */
+@media (max-width: 35rem) {
+  header {
+    position: relative;
+    z-index: 4; /* the open menu lies over the map and all that is on it */
+    gap: 0 0.25rem;
+  }
+
+  header :is(h1, .name) {
+    margin-right: auto;
+    white-space: nowrap;
+  }
+
+  #age {
+    white-space: nowrap;
+  }
+
+  :is(#menu, #theme) {
+    order: 1;
+  }
+
+  #theme {
+    margin-left: 0;
+  }
+
+  #recorded,
+  #traffic-age,
+  #age:is([data-state='late'], [data-state='offline'], [data-state='replay']),
+  [data-replay] #age {
+    order: 2;
+    margin-top: 0.4rem;
+    white-space: normal;
+  }
+
+  /* What comes after it starts on a line of its own. */
+  header::before {
+    content: '';
+    order: 2;
+    flex-basis: 100%;
+  }
+
+  :root[data-script]:not([data-unsupported]) #menu {
+    display: block;
+    width: 2.5rem;
+    height: 2.75rem;
+    margin: -0.35rem 0;
+    padding: 0.6rem;
+    border: 0;
+    background: none;
+  }
+
+  :root[data-script]:not([data-unsupported]) header nav {
+    position: absolute;
+    margin: 0;
+    inset: 100% 0 auto;
+    display: none;
+    padding: 0.25rem 0 0.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.3);
+    background: inherit;
+  }
+
+  :root[data-script]:not([data-unsupported]) #menu[aria-expanded='true'] + nav {
+    display: block;
+  }
+
+  :root[data-script]:not([data-unsupported]) header nav a:not([hidden]) {
+    display: block;
+    padding: 0.7rem 0.75rem 0.6rem;
+    border: 0;
+  }
+
+  :root[data-script]:not([data-unsupported]) header nav a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.35rem;
+  }
+}
+
+@media (max-width: 26rem) {
+  .mark {
+    display: none;
+  }
+}
+
+@media (max-width: 24rem) {
+  header :is(h1, .name) {
+    font-size: 1rem;
+  }
+
+  header p {
+    font-size: 0.8125rem;
+  }
+}
+
+/* The narrowest phones. */
+@media (max-width: 22rem) {
+  header :is(h1, .name) {
+    font-size: 0.9375rem;
+  }
+
+  header p {
+    font-size: 0.75rem;
+  }
+
+  :root[data-script]:not([data-unsupported]) #menu,
+  #theme {
+    width: 2.25rem;
+    padding: 0.75rem 0.5rem;
+  }
+}
+
+#menu svg,
+#theme svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#theme[data-to='day'] .moon,
+#theme[data-to='night'] .sun {
+  display: none;
+}
+
+#spoken,
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--sea);
+}
+
+#map {
+  position: absolute;
+  inset: 0;
+}
+
+#map canvas:focus-visible {
+  outline-offset: -3px;
+}
+
+/* What the map is, in words, over the empty map: only there without JavaScript. */
+.plain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: auto;
+  padding: 1.5rem clamp(0.75rem, 5vw, 6rem);
+  background: var(--paper);
+}
+
+.plain :is(h2, p) {
+  max-width: 44rem;
+  margin: 0 0 0.75rem;
+}
+
+#trouble {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  right: 4.5rem; /* beside the zoom buttons */
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  background: var(--panel);
+  border-left: 5px solid var(--alert);
+}
+
+/* The chosen sign: an inset in the corner of the page, as an atlas has its town plans. On small screens it takes the place of the list. */
+#panel {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  display: flex;
+  max-height: calc(100% - 7.5rem);
+  border-top: 1px solid var(--rule);
+  background: var(--panel);
+  box-shadow: 0 0 1rem rgb(0 0 0 / 0.25);
+}
+
+#panel[hidden] {
+  display: none;
+}
+
+/* Above what is in it: the board's background would cover an outline on the inside. */
+#panel:focus-visible {
+  outline: none;
+}
+
+#panel:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--link);
+  pointer-events: none;
+}
+
+#sign {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+html:not([data-no-map]) #panel:not([hidden]) ~ #sheet {
+  visibility: hidden;
+}
+
+#panel #close {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+
+/* The sign hangs on a lattice girder that runs on past the edges, under the sky. */
+.gantry {
+  --steel: #5f666d;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: 1.25rem 0;
+  background: var(--sky);
+}
+
+.gantry::before {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 1.5rem) 0 auto;
+  height: 3rem;
+  border: solid var(--steel);
+  border-width: 5px 0;
+  background:
+    linear-gradient(to top right, transparent calc(50% - 1.5px), var(--steel) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1.5px)) 0 0 / 5rem 100%,
+    linear-gradient(to bottom right, transparent calc(50% - 1.5px), var(--steel) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1.5px)) 2.5rem 0 / 5rem 100%;
+}
+
+@media (max-height: 40rem) {
+  .gantry {
+    padding: 0.5rem 0;
+  }
+}
+
+.gantry .board {
+  position: relative;
+  display: block;
+  max-width: 100%;
+}
+
+#sign .where,
+#sign .place,
+#sign .when {
+  margin: 0;
+  padding: 0 3.5rem 0 1rem;
+}
+
+#sign .where {
+  padding-top: 0.9rem;
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+#sign .where .plate {
+  font-weight: 800;
+}
+
+#sign .when {
+  padding-bottom: 0.9rem;
+  color: var(--muted);
+}
+
+#sign [hidden] {
+  display: none;
+}
+
+/* The card of a refuge area or a phone. */
+#sign .note {
+  margin: 0;
+  padding: 0.4rem 3.5rem 0 1rem;
+}
+
+#sign .note + .source {
+  padding-block: 0.4rem 0.9rem;
+}
+
+/* The stretch card: no gantry, so the heading starts it. */
+#sign .more,
+#sign .speed,
+#sign .spread,
+#sign .boards {
+  margin: 0;
+  padding: 0 3.5rem 0 1rem;
+}
+
+#sign .boards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-block: 0.25rem 0.5rem;
+}
+
+#sign .boards canvas {
+  display: block;
+  max-width: 100%;
+}
+
+#sign .more {
+  margin-top: -0.25rem;
+  color: var(--muted);
+}
+
+/* The way round a closed stretch. */
+#sign .diversion {
+  padding: 0.5rem 3.5rem 0.6rem 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+#sign .diversion h3,
+#sign .diversion p {
+  margin: 0;
+}
+
+#sign .diversion .symbol {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-block: 0.35rem;
+  font-weight: 800;
+}
+
+#sign .diversion svg {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  stroke: currentColor;
+  stroke-width: 3.5;
+  stroke-linejoin: miter;
+  fill: none;
+}
+
+#sign .diversion svg.solid {
+  stroke-width: 1;
+  fill: currentColor;
+}
+
+#sign .diversion .restriction,
+#sign .diversion .warning {
+  font-weight: 600;
+}
+
+#sign .diversion button {
+  margin-block: 0.5rem 0.4rem;
+}
+
+#sign .diversion .changed {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+#sign .diversion .changed + .changed {
+  margin-top: 0.35rem;
+}
+
+/* A temporary speed limit, and that the road has the last word. */
+#sign .limit,
+#sign .follow {
+  margin: 0;
+  padding: 0.4rem 3.5rem 0 1rem;
+}
+
+#sign .limit {
+  font-weight: 600;
+}
+
+#sign .follow {
+  padding-block: 0 0.4rem;
+  color: var(--muted);
+}
+
+/* Whether that is usual, and the way to its week. */
+#sign .usual,
+#sign .week {
+  margin: 0;
+  padding: 0.4rem 3.5rem 0 1rem;
+}
+
+#sign .usual {
+  font-weight: 600;
+}
+
+#sign .week {
+  padding-bottom: 0.75rem;
+}
+
+#sign .spread {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  padding-block: 0.5rem 0.9rem;
+}
+
+#sign .spread p {
+  margin: 0;
+}
+
+#sign .show {
+  margin: 0 1rem 0.9rem;
+}
+
+#sign .show,
+#sign .spread button,
+#sign .diversion button {
+  padding: 0.35rem 0.9rem;
+  border: 2px solid var(--ink);
+  background: var(--sign);
+  color: #fff;
+  font-weight: 800;
+}
+
+#sign .show:hover,
+#sign .spread button:hover,
+#sign .diversion button:hover {
+  background: var(--ink);
+  color: var(--panel);
+}
+
+/* The other sources in the stretch card: what and when, the closure's words, who says so. */
+#sign .issue,
+#sign .detail,
+#sign .source,
+#sign .signs,
+#sign .issues h3 {
+  margin: 0;
+  padding: 0 3.5rem 0 1rem;
+}
+
+#sign .issue {
+  padding-top: 0.4rem;
+}
+
+#sign > .issue {
+  font-weight: 700;
+}
+
+#sign .source {
+  padding-bottom: 0.4rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+#sign .signs {
+  padding-block: 0.4rem;
+  border-top: 1px solid var(--rule);
+}
+
+#sign .issues {
+  padding-block: 0.5rem 0.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+#sign .issues h3,
+#sign .diversion h3 {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* A late source: its lines grey, as a stale band. */
+#sign .late {
+  color: var(--muted);
+}
+
+/* The look of the band on the map: solid for a queue, dashed for slow, hatched for closed. */
+:where(#sign, #boards, .legend) .swatch {
+  display: inline-block;
+  width: 2.5rem;
+  height: 0.55rem;
+  margin-right: 0.6rem;
+  vertical-align: 0.15em;
+  background: var(--band);
+}
+
+.swatch[data-trouble='slow'] {
+  background: repeating-linear-gradient(to right, var(--band) 0 0.9rem, transparent 0.9rem 1.35rem);
+}
+
+.swatch[data-trouble='closed'] {
+  background: repeating-linear-gradient(-45deg, var(--band) 0 3px, transparent 3px 6px);
+}
+
+/* The board of the marker under the mouse. */
+#card {
+  position: absolute;
+  z-index: 2;
+  max-width: 20rem;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  box-shadow: 0 0 0.75rem rgb(0 0 0 / 0.25);
+  font-size: 0.875rem;
+  pointer-events: none;
+}
+
+#card canvas {
+  display: block;
+  max-width: 100%;
+  margin-bottom: 0.4rem;
+}
+
+.zoom {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+}
+
+/* No map, nothing to zoom; and in a browser too old to run the page, no list. */
+[data-no-map] .zoom,
+[data-unsupported] :is(.zoom, #sheet, #theme) {
+  display: none;
+}
+
+.zoom button,
+#close {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.75rem;
+  border: 0;
+  background: none;
+}
+
+.zoom button + button {
+  border-top: 1px solid var(--rule);
+}
+
+.zoom svg,
+#close svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+
+/* The open list covers them. */
+[data-list='full'] .zoom {
+  visibility: hidden;
+}
+
+/* The time bar: the scale at the foot of an atlas page, in hours. On small screens it lies above the sheet or the close-up. */
+#timebar {
+  --step: 2.75rem;
+  --day: 5.25rem;
+  position: absolute;
+  inset: auto 0 4.5rem;
+  display: none;
+  grid-template: 'controls time live' auto 'track track track' auto / 1fr auto auto;
+  align-items: center;
+  gap: 0.1rem 0.75rem;
+  padding: 0.25rem 0.75rem 0.35rem;
+  border-top: 1px solid var(--rule);
+  background: var(--panel);
+}
+
+:is([data-bar='open'], [data-replay]) #timebar:not([hidden]) {
+  display: grid;
+}
+
+[data-list='half'] #timebar {
+  bottom: calc((100% - 3rem) * 0.6);
+}
+
+html:not([data-no-map]) #panel:not([hidden]) ~ #timebar {
+  bottom: var(--panel-height, 4.5rem);
+}
+
+/* Leaves the zoom buttons whole above the bar. */
+:is([data-bar='open'], [data-replay]) #panel {
+  max-height: calc(100% - 14.75rem);
+}
+
+/* The route a card shows needs the map above it: the card gives way and scrolls. */
+[data-route] #panel {
+  max-height: 45%;
+}
+
+#past[hidden],
+[data-replay] #past {
+  display: none;
+}
+
+#past[aria-expanded='true'] {
+  background: var(--ink);
+  color: var(--panel);
+}
+
+#timebar p {
+  margin: 0;
+}
+
+#timebar .note {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  padding: 0.35rem 0.75rem;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-width: 1px 1px 0 0;
+  font-size: 0.875rem;
+}
+
+#timebar .controls {
+  grid-area: controls;
+  display: flex;
+  align-items: center;
+  margin-left: -0.75rem;
+}
+
+#timebar .controls button {
+  min-width: var(--step);
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+#timebar .controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+#timebar svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+
+#timebar .controls svg {
+  width: 1.25rem;
+  margin: 0 auto;
+}
+
+#timebar .play svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+#timebar .play:not(.playing) .to-pause,
+#timebar .play.playing .to-play {
+  display: none;
+}
+
+#timebar .pick {
+  position: relative;
+}
+
+/* Wide enough for every day, so that nothing moves when the day changes. */
+#timebar .controls .day {
+  min-width: var(--day);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Only its calendar is used, which opens where it lies. */
+#timebar [type='date'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#timebar .time {
+  grid-area: time;
+  min-width: 3.6rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+#timebar .live {
+  grid-area: live;
+  min-height: 2.75rem;
+  padding: 0.2rem 0.8rem 0.1rem;
+  border: 0;
+  background: var(--motorway);
+  color: #ffffff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Keeps its room: wide, the track beside it would shrink under the hand that has just started a replay. */
+#timebar .live[hidden] {
+  display: block;
+  visibility: hidden;
+}
+
+#timebar .track {
+  grid-area: track;
+  position: relative;
+  height: 3.25rem;
+}
+
+/* Hatched where nothing is known: the parts that are known lie on top. */
+#timebar .profile {
+  width: 100%;
+  height: 1.75rem;
+  background: repeating-linear-gradient(135deg, var(--muted) 0 1px, transparent 1px 5px);
+}
+
+#timebar .profile rect,
+#timebar .hours rect {
+  stroke: none;
+  shape-rendering: crispEdges; /* no seams between the bars */
+}
+
+#timebar :is(.known, .later) rect {
+  fill: var(--panel);
+}
+
+/* Up to the very edge, where a pixel of the hatch would show. */
+#timebar .later rect {
+  stroke: var(--panel);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+#timebar .queued rect {
+  fill: var(--band);
+}
+
+#timebar .hours {
+  width: 100%;
+  height: 7px;
+  border: 1px solid var(--ink);
+}
+
+#timebar .odd {
+  fill: var(--panel);
+}
+
+#timebar .even {
+  fill: var(--ink);
+}
+
+#timebar .labels span {
+  position: absolute;
+  bottom: 0;
+  font-size: 0.75rem;
+  line-height: 1;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+#timebar .three {
+  display: none;
+}
+
+/* Narrow phones: the time under the day, so that everything stays on one line. */
+@media (max-width: 30rem) {
+  #timebar {
+    column-gap: 0.25rem;
+  }
+
+  #timebar .controls .day {
+    padding-bottom: 1.1rem;
+  }
+
+  #timebar .time {
+    grid-area: controls;
+    place-self: end start;
+    width: var(--day);
+    margin-left: calc(2 * var(--step) - 0.75rem); /* play and the day before */
+    font-size: 0.875rem;
+    text-align: center;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 22rem) {
+  #timebar {
+    --step: 2.25rem;
+  }
+}
+
+/* Over the scale and the queues; its middle runs from edge to edge, so half a needle sticks out on either side. */
+#timebar [type='range'] {
+  position: absolute;
+  inset: -0.25rem -0.75rem auto;
+  width: calc(100% + 1.5rem);
+  height: 2.6rem;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+  touch-action: none;
+}
+
+/* Inside, or it would cover the time and the hours. */
+#timebar [type='range']:focus-visible {
+  outline-offset: -3px;
+}
+
+#timebar ::-webkit-slider-runnable-track {
+  height: 100%;
+}
+
+#timebar ::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.5rem;
+  height: 100%;
+  border: 0;
+  background: linear-gradient(var(--ink) 0 0) center / 3px 100% no-repeat, linear-gradient(var(--ink) 0 0) top / 0.75rem 0.5rem no-repeat;
+}
+
+#timebar ::-moz-range-track {
+  height: 100%;
+  background: none;
+}
+
+#timebar ::-moz-range-thumb {
+  width: 1.5rem;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(var(--ink) 0 0) center / 3px 100% no-repeat, linear-gradient(var(--ink) 0 0) top / 0.75rem 0.5rem no-repeat;
+}
+
+/* The list. On small screens a sheet over the map: the map below keeps its size, so moving the sheet costs it nothing. */
+#sheet {
+  --closed: 4.5rem;
+  position: absolute;
+  inset: 3rem 0 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--rule);
+  background: var(--panel);
+  box-shadow: 0 0 1rem rgb(0 0 0 / 0.25);
+  transition: transform 0.25s ease-out;
+}
+
+#sheet[data-at='peek'] {
+  transform: translateY(calc(100% - var(--closed)));
+}
+
+#sheet[data-at='half'] {
+  transform: translateY(40%);
+}
+
+#sheet.dragging {
+  transition: none;
+}
+
+#grip {
+  flex: none;
+  display: grid;
+  grid-template-rows: 1.5rem 1fr;
+  height: var(--closed);
+  padding: 0 0.75rem 0.25rem;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+#sheet.dragging #grip {
+  cursor: grabbing;
+}
+
+#handle {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: inherit;
+}
+
+#handle::before {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 5px;
+  margin: 0 auto;
+  border-radius: 3px;
+  background: var(--muted);
+}
+
+#heading {
+  align-self: center;
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+#boards {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 0.75rem 1rem;
+}
+
+#boards:focus-visible {
+  outline-offset: -3px;
+}
+
+/* As high as can be seen, or the last boards could not be reached. */
+#sheet[data-at='half']:not(.dragging) #boards {
+  flex: none;
+  height: calc(60% - var(--closed));
+}
+
+/* Out of sight, so out of reach of the keyboard as well. */
+#sheet[data-at='peek']:not(.dragging) #boards {
+  visibility: hidden;
+  transition: visibility 0s 0.25s;
+}
+
+#boards p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+#boards ol {
+  display: grid;
+  gap: 1.25rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+#boards li {
+  min-width: 0;
+}
+
+#boards ol[hidden] {
+  display: none;
+}
+
+/* What else stands beside the road: each with its symbol, so that this is their key as well. */
+#features,
+#works {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+  padding: 0.6rem 0;
+  border-block: 1px solid var(--rule);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+#features:not([hidden]) + #works {
+  margin-top: -0.6rem;
+  border-top: 0;
+}
+
+#features[hidden],
+#works[hidden] {
+  display: none;
+}
+
+#features input,
+#works input {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  accent-color: var(--motorway);
+}
+
+#features span span,
+#works span span {
+  white-space: nowrap;
+}
+
+#features svg,
+#works svg {
+  width: 0.875rem;
+  vertical-align: -0.1em;
+  fill: var(--muted);
+}
+
+/* The biggest hold-ups, above the newest messages: each shows its ripple. */
+#holdups {
+  gap: 0.75rem;
+}
+
+#holdups .caption {
+  margin-top: 0;
+  font-weight: 600;
+}
+
+#holdups .trouble {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+#holdups li button:hover .caption {
+  text-decoration: underline;
+}
+
+/* Now on the roads: a line a kind, its source to the right; each fits the map to its stretches. */
+#summary[hidden] {
+  display: none;
+}
+
+#summary {
+  margin-top: 0.9rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--rule);
+}
+
+#summary h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+#summary ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#summary .kind {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  width: 100%;
+  padding: 0.3rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+#summary .what {
+  font-weight: 600;
+}
+
+#summary .who {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+#summary .kind:hover .what {
+  text-decoration: underline;
+}
+
+#summary .late .what {
+  color: var(--muted);
+}
+
+#boards li button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+#boards canvas {
+  display: block;
+  max-width: 100%;
+}
+
+#boards .caption {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.875rem;
+}
+
+#boards li button:hover .caption {
+  text-decoration: underline;
+}
+
+.plate {
+  display: inline-block;
+  padding: 0.15rem 0.35rem 0.05rem;
+  border-radius: 3px;
+  background: var(--trunk);
+  color: #ffffff;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.plate.motorway {
+  background: var(--motorway);
+}
+
+@media (min-width: 44rem) {
+  #boards ol {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Room for both: the list is a column of its own. 17rem fits the widest usual board at 2 pixels a dot with room to spare. */
+@media (min-width: 64rem), (min-width: 48rem) and (orientation: landscape) {
+  #map {
+    right: 17rem;
+  }
+
+  #trouble {
+    right: 18rem;
+  }
+
+  #timebar:not([hidden]) {
+    inset: auto 17rem 0 0;
+    display: grid;
+    grid-template: 'controls track time live' auto / auto 1fr auto auto;
+    padding: 0.5rem 0.75rem 0.4rem;
+  }
+
+  html:not([data-no-map]) #panel:not([hidden]) ~ #timebar {
+    bottom: 0;
+  }
+
+  #timebar .three {
+    display: inline;
+  }
+
+  #past {
+    display: none;
+  }
+
+  /* Beside the buttons, not under them. A sign at 3 pixels a dot fits in 24rem. */
+  #panel {
+    inset: auto auto 0.75rem 0.75rem;
+    width: min(24rem, 100% - 17rem - 5rem);
+    max-height: calc(100% - 4.5rem);
+    border: 1px solid var(--rule);
+  }
+
+  html:not([data-no-map]) #panel:not([hidden]) ~ #sheet {
+    visibility: visible;
+  }
+
+  [data-route] #panel {
+    max-height: calc(100% - 4.5rem);
+  }
+
+  [data-history] #panel {
+    bottom: 5.25rem;
+    max-height: calc(100% - 9rem);
+  }
+
+  [data-history] .zoom {
+    margin-bottom: 4.5rem;
+  }
+
+  [data-list] .zoom {
+    inset: auto 17.75rem 0.75rem auto;
+    visibility: visible;
+  }
+
+  #sheet,
+  #sheet[data-at] {
+    inset: 0 0 0 auto;
+    width: 17rem;
+    border: 0;
+    border-left: 1px solid var(--rule);
+    box-shadow: none;
+    transform: none;
+  }
+
+  #grip {
+    display: block;
+    height: auto;
+    padding: 1rem 0.75rem 0.25rem;
+    cursor: auto;
+    touch-action: auto;
+    user-select: auto;
+  }
+
+  #handle {
+    display: none;
+  }
+
+  #heading {
+    font-size: 1.375rem;
+  }
+
+  #sheet[data-at]:not(.dragging) #boards {
+    flex: 1;
+    height: auto;
+    visibility: visible;
+  }
+
+  #boards ol {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Without a map the list has the page to itself, under the message that says why. */
+[data-no-map] main {
+  display: flex;
+  flex-direction: column;
+}
+
+[data-no-map] :is(#map, #handle) {
+  display: none;
+}
+
+[data-no-map] #trouble {
+  position: static;
+  margin: 1rem auto;
+}
+
+/* Above the list, which keeps the rest of the page. */
+[data-no-map] #panel {
+  position: relative;
+  inset: auto;
+  flex: none;
+  align-self: center;
+  width: min(48rem, 100%);
+  max-height: 65%;
+  margin-bottom: 1rem;
+  border: 1px solid var(--rule);
+  box-shadow: none;
+}
+
+[data-no-map] #timebar:not([hidden]) {
+  position: relative;
+  inset: auto;
+  order: 1;
+}
+
+[data-no-map] #sheet[data-at] {
+  position: static;
+  flex: 1;
+  width: auto;
+  min-height: 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  box-shadow: none;
+  transform: none;
+}
+
+[data-no-map] #grip {
+  display: block;
+  height: auto;
+  padding-top: 1rem;
+  cursor: auto;
+  touch-action: auto;
+}
+
+[data-no-map] #sheet[data-at]:not(.dragging) #boards {
+  flex: 1;
+  height: auto;
+  visibility: visible;
+}
+
+[data-no-map] #boards ol {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sheet,
+  #sheet #boards {
+    transition: none;
+  }
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1.25rem;
+  padding: 0.4rem clamp(0.75rem, 2vw, 1.5rem);
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+footer a:last-child {
+  margin-left: auto;
+}
+
+@media (max-width: 40rem) {
+  footer a:last-child {
+    margin-left: 0;
+  }
+}
+
+/* The speed check, only with ?measure. It covers the map, so a touch cannot change the route. */
+.measure {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: auto;
+  padding: 1rem;
+  background: var(--panel);
+}
+
+.measure.running {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: none;
+  touch-action: none;
+}
+
+.measure.running p {
+  margin: 0;
+  padding: 0.5rem 0.9rem;
+  background: var(--sign);
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.measure h2 {
+  margin: 0;
+  font-size: 1.375rem;
+}
+
+.measure dl {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  align-items: baseline;
+  gap: 0.4rem 1.25rem;
+  margin: 0.75rem 0;
+}
+
+.measure dt {
+  color: var(--muted);
+}
+
+.measure dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* The numbers the check is about, read at arm's length. */
+.measure dd:nth-of-type(-n + 4) {
+  font-size: 1.625rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.measure .buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.measure button {
+  min-height: 2.75rem;
+  padding: 0.3rem 1rem;
+  border: 0;
+  background: var(--motorway);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.measure textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.75rem;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.8125rem;
+}

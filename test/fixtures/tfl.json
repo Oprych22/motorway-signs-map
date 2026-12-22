@@ -1,0 +1,203 @@
+[
+ {
+  "$type": "Tfl.Api.Presentation.Entities.RoadDisruption, Tfl.Api.Presentation.Entities",
+  "id": "TIMS-239719",
+  "url": "/Road/All/Disruption/TIMS-239719",
+  "point": "[0.044275,51.576153]",
+  "severity": "Moderate",
+  "ordinal": 1,
+  "category": "Surface damage",
+  "subCategory": "Pothole",
+  "comments": "[A406] North Circular Road (Southbound) at the junction of [A12] Eastern Avenue - Lane one (of two) is blocked due drain cover repair works. ",
+  "currentUpdate": " Traffic is flowing well. ",
+  "currentUpdateDateTime": "2026-12-15T21:50:30Z",
+  "corridorIds": [
+   "a12",
+   "a406"
+  ],
+  "startDateTime": "2026-12-15T13:36:18Z",
+  "endDateTime": "2026-12-15T23:59:59Z",
+  "lastModifiedTime": "2026-12-15T21:50:30Z",
+  "levelOfInterest": "High",
+  "location": "[A406] NORTH CIRCULAR ROAD (IG1 ,IG4 ) (Redbridge)",
+  "status": "Active",
+  "geography": {
+   "type": "Point",
+   "coordinates": [
+    0.044275,
+    51.576153
+   ],
+   "crs": {
+    "type": "name",
+    "properties": {
+     "name": "EPSG:4326"
+    }
+   }
+  },
+  "isProvisional": false,
+  "hasClosures": false,
+  "roadDisruptionLines": [],
+  "roadDisruptionImpactAreas": [],
+  "recurringSchedules": []
+ },
+ {
+  "$type": "Tfl.Api.Presentation.Entities.RoadDisruption, Tfl.Api.Presentation.Entities",
+  "id": "TIMS-239598",
+  "url": "/Road/All/Disruption/TIMS-239598",
+  "point": "[-0.018946,51.438144]",
+  "severity": "Moderate",
+  "ordinal": 2,
+  "category": "Works",
+  "subCategory": "Utility works",
+  "comments": "[A21] Bromley Road (Both directions) at the junction of Arran Road - Temporary traffic signals are in place to facilitate Thames Water works.",
+  "currentUpdate": "Traffic is flowing well.",
+  "currentUpdateDateTime": "2026-12-15T22:25:29Z",
+  "corridorIds": [
+   "a21"
+  ],
+  "startDateTime": "2026-12-12T12:03:00Z",
+  "endDateTime": "2026-12-16T23:59:00Z",
+  "lastModifiedTime": "2026-12-15T22:25:46Z",
+  "levelOfInterest": "High",
+  "location": "[A21] BROMLEY ROAD (SE6 ) (Lewisham)",
+  "status": "Active",
+  "geography": {
+   "type": "Point",
+   "coordinates": [
+    -0.018946,
+    51.438144
+   ],
+   "crs": {
+    "type": "name",
+    "properties": {
+     "name": "EPSG:4326"
+    }
+   }
+  },
+  "isProvisional": false,
+  "hasClosures": false,
+  "roadDisruptionLines": [],
+  "roadDisruptionImpactAreas": [],
+  "recurringSchedules": []
+ },
+ {
+  "$type": "Tfl.Api.Presentation.Entities.RoadDisruption, Tfl.Api.Presentation.Entities",
+  "id": "TIMS-239551",
+  "url": "/Road/All/Disruption/TIMS-239551",
+  "point": "[-0.144663,51.478433]",
+  "severity": "Moderate",
+  "ordinal": 3,
+  "category": "Works",
+  "subCategory": "Utility works",
+  "comments": "[A3205] Battersea Park Road (All directions) at the junction of Prince Of Wales Drive - Temporary traffic signals in place to facilitate emergency gas works. ",
+  "currentUpdate": "Traffic is flowing well. ",
+  "currentUpdateDateTime": "2026-12-15T21:42:29Z",
+  "corridorIds": [
+   "a3"
+  ],
+  "startDateTime": "2026-12-11T11:04:00Z",
+  "endDateTime": "2026-12-15T23:59:00Z",
+  "lastModifiedTime": "2026-12-15T21:47:06Z",
+  "levelOfInterest": "High",
+  "location": "[A3205] BATTERSEA PARK ROAD (SW11 ,SW8 ) (Wandsworth)",
+  "status": "Active",
+  "geography": {
+   "type": "Point",
+   "coordinates": [
+    -0.144663,
+    51.478433
+   ],
+   "crs": {
+    "type": "name",
+    "properties": {
+     "name": "EPSG:4326"
+    }
+   }
+  },
+  "isProvisional": false,
+  "hasClosures": false,
+  "roadDisruptionLines": [],
+  "roadDisruptionImpactAreas": [],
+  "recurringSchedules": []
+ },
+ {
+  "$type": "Tfl.Api.Presentation.Entities.RoadDisruption, Tfl.Api.Presentation.Entities",
+  "id": "TIMS-239351",
+  "url": "/Road/All/Disruption/TIMS-239351",
+  "point": "[-0.277156,51.375679]",
+  "severity": "Moderate",
+  "ordinal": 4,
+  "category": "Works",
+  "subCategory": "Utility works",
+  "comments": "[A240] Kingston Road (All approaches) between Jubilee Way and Old Kingston Road - Temporary traffic signals are in operation due to utility works.",
+  "currentUpdate": "Traffic is flowing well. ",
+  "currentUpdateDateTime": "2026-12-15T21:49:06Z",
+  "corridorIds": [
+   "a3"
+  ],
+  "startDateTime": "2026-12-07T21:00:00Z",
+  "endDateTime": "2026-12-18T18:00:00Z",
+  "lastModifiedTime": "2026-12-15T21:49:35Z",
+  "levelOfInterest": "High",
+  "location": "[A240] KINGSTON ROAD (KT19 ,KT4 ,KT5 ,KT9 ) (Kingston upon Thames,UNK)",
+  "status": "Active",
+  "geography": {
+   "type": "Point",
+   "coordinates": [
+    -0.277156,
+    51.375679
+   ],
+   "crs": {
+    "type": "name",
+    "properties": {
+     "name": "EPSG:4326"
+    }
+   }
+  },
+  "isProvisional": false,
+  "hasClosures": false,
+  "roadDisruptionLines": [],
+  "roadDisruptionImpactAreas": [],
+  "recurringSchedules": []
+ },
+ {
+  "$type": "Tfl.Api.Presentation.Entities.RoadDisruption, Tfl.Api.Presentation.Entities",
+  "id": "TIMS-230857",
+  "url": "/Road/All/Disruption/TIMS-230857",
+  "point": "[-0.174278,51.520091]",
+  "severity": "Moderate",
+  "ordinal": 5,
+  "category": "Works",
+  "subCategory": "TfL works",
+  "comments": "[A40] Westway (Westbound) between [A5] Edgware Road and [A3220] Northern Roundabout  - [A40] Westway (Westbound) between [A5] Edgware Road and [A3220] Northern Roundabout is reduced to two lanes for infrastructure inspection works. ",
+  "currentUpdate": "Delays are possible. ",
+  "currentUpdateDateTime": "2026-12-15T22:35:39Z",
+  "corridorIds": [
+   "a40"
+  ],
+  "startDateTime": "2026-06-24T23:04:00Z",
+  "endDateTime": "2027-01-05T23:59:00Z",
+  "lastModifiedTime": "2026-12-15T22:35:39Z",
+  "levelOfInterest": "High",
+  "location": "[A40] WESTWAY (W2 ) (Westminster)",
+  "status": "Active Long Term",
+  "geography": {
+   "type": "Point",
+   "coordinates": [
+    -0.174278,
+    51.520091
+   ],
+   "crs": {
+    "type": "name",
+    "properties": {
+     "name": "EPSG:4326"
+    }
+   }
+  },
+  "isProvisional": false,
+  "hasClosures": false,
+  "roadDisruptionLines": [],
+  "roadDisruptionImpactAreas": [],
+  "recurringSchedules": []
+ }
+]

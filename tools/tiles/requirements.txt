@@ -1,0 +1,5 @@
+numpy==2.5.5
+osmium==4.4.0
+pmtiles==3.7.0
+pyshp==3.2.0
+shapely==2.2.0

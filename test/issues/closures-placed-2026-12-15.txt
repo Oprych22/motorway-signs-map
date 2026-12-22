@@ -1,0 +1,292 @@
+slip | M606 southbound Jct 1 to Jct 26 dedicated lane to M62 eastbound closure | placed M606/southbound/J2-J1
+mainline | M6 Southbound Jct 6 to Jct 5 carriageway closure | placed M6/southbound/J6-J5
+slip | A23 southbound Bolney exit slip road closure | unplaced not on the network
+slip | M25 Clockwise Jct 22 Exit Slip Road closure | placed M25/clockwise/J21A-J22
+slip | A50 eastbound to A6 northbound exit slip road closure | unplaced not on the network
+slip | A50 eastbound to A6 northbound exit slip road closure | unplaced not on the network
+slip | A50 eastbound to A6 northbound exit slip road closure | unplaced not on the network
+mainline | A30 eastbound Innis Down to Callywith carriageway closure | unplaced not on the network
+slip | M60 Clockwise Jct 27 entry slip road closure | placed M60/clockwise/J26-J27
+slip | M5 northbound Jct 4 entry slip road closures | placed M5/northbound/J4A-J4
+mainline | A64 eastbound Headley Bar to Tadcaster carriageway closure | unplaced not on the network
+mainline | A64 eastbound Headley Bar to Tadcaster carriageway closure | unplaced not on the network
+mainline | A590 Eastbound and Westbound Brettargh Holt Rbt to Low Lorton Lane closure leading to carriageway closure | unplaced not on the network
+mainline | A590 Eastbound and Westbound Brettargh Holt Rbt to Low Lorton Lane closure leading to carriageway closure | unplaced not on the network
+mainline | A590 Eastbound and Westbound Brettargh Holt Rbt to Low Lorton Lane closure leading to carriageway closure | unplaced not on the network
+slip | A63 eastbound Brighton Street exit slip road closure | unplaced not on the network
+mainline | A1 southbound Wansford to Oundle Road carriageway closure | unplaced not on the network
+mainline | A1 southbound Wansford to Oundle Road carriageway closure | unplaced not on the network
+mainline | A1 southbound Wansford to Oundle Road carriageway closure | unplaced not on the network
+mainline | A1 southbound Wansford to Oundle Road carriageway closure | unplaced not on the network
+mainline | A1 southbound Wansford to Oundle Road carriageway closure | unplaced not on the network
+mainline | A1 southbound Wansford to Oundle Road carriageway closure | unplaced not on the network
+mainline | A1 southbound Wansford to Oundle Road carriageway closure | unplaced not on the network
+mainline | A1 southbound Wansford to Oundle Road carriageway closure | unplaced not on the network
+slip | A14 eastbound Jct 18 exit slip road closure | placed A14/eastbound/J17-J18
+slip | M53 Southbound Jct 7 entry slip road closure | placed M53/southbound/J6-J7
+slip | M53 Southbound Jct 7 entry slip road closure | placed M53/southbound/J6-J7
+slip | M53 Southbound Jct 10 exit slip road closure | placed M53/southbound/J9-J10
+mainline | M53 Southbound Jct 7 to 10 Carriageway Closure | placed M53/southbound/J7-J8 M53/southbound/J8-J9 M53/southbound/J9-J10
+slip | M53 Southbound Jct 8 exit slip road closure | placed M53/southbound/J7-J8
+slip | M53 Southbound Jct 9 exit slip road closure | placed M53/southbound/J8-J9
+slip | M53 Southbound Jct 9 exit slip road closure | placed M53/southbound/J8-J9
+slip | M53 Southbound Jct 10 exit slip road closure | placed M53/southbound/J9-J10
+mainline | M53 Southbound Jct 7 to 10 Carriageway Closure | placed M53/southbound/J7-J8 M53/southbound/J8-J9 M53/southbound/J9-J10
+mainline | A1(M) northbound Jct 7 to Jct 8 carriageway closure | placed A1(M)/northbound/J7-J8
+slip | M65 Eastbound Jct 5 exit slip road closure | placed M65/eastbound/J4-J5
+slip | M65 Eastbound Jct 4 entry slip road closure | placed M65/eastbound/J3-J4
+mainline | M65 Eastbound Jct 4 to 6 carriageway closure | placed M65/eastbound/J4-J5 M65/eastbound/J5-J6
+slip | M65 Eastbound Jct 6 exit slip road closure | placed M65/eastbound/J5-J6
+slip | M65 Eastbound Jct 5 entry slip road closure | placed M65/eastbound/J4-J5
+slip | M65 Eastbound Jct 5 entry slip road closure | placed M65/eastbound/J4-J5
+mainline | M65 Eastbound Jct 4 to 6 carriageway closure | placed M65/eastbound/J4-J5 M65/eastbound/J5-J6
+slip | M65 Eastbound Jct 5 exit slip road closure | placed M65/eastbound/J4-J5
+slip | M65 Eastbound Jct 6 exit slip road closure | placed M65/eastbound/J5-J6
+slip | M65 Eastbound Jct 4 entry slip road closure | placed M65/eastbound/J3-J4
+slip | A56 Southbound Huncoats entry slip road closure | unplaced not on the network
+mainline | A56 Southbound Huncoats to Rising Bridge carriageway closure | unplaced not on the network
+mainline | A56 Southbound Huncoats to Rising Bridge carriageway closure | unplaced not on the network
+slip | A56 Southbound Huncoats entry slip road closure | unplaced not on the network
+slip | A56 Southbound Huncoats entry slip road closure | unplaced not on the network
+mainline | A56 Southbound Huncoats to Rising Bridge carriageway closure | unplaced not on the network
+mainline | A500 both directions Campbell Road over bridge carriageway closure | unplaced not on the network
+mainline | A500 both directions Campbell Road over bridge carriageway closure | unplaced not on the network
+mainline | A34 southbound Hinksey Hill to Marcham carriageway closure | unplaced not on the network
+mainline | A34 southbound Peartree to Hinksey Hill carriageway closure | unplaced not on the network
+mainline | A34 southbound Peartree to Hinksey Hill carriageway closure | unplaced not on the network
+mainline | A45 eastbound M42 Jct 6 roundabout to Stonebridge roundabout carriageway closure | unplaced not on the network
+mainline | A45 eastbound M42 Jct 6 roundabout to Stonebridge roundabout carriageway closure | unplaced not on the network
+mainline | A45 eastbound M42 Jct 6 roundabout to Stonebridge roundabout carriageway closure | unplaced not on the network
+slip | A1 northbound Woolsthorpe entry slip road closure | unplaced not on the network
+mainline | A46 northbound Binley Jct to M69 Jct 2 carriageway closure | unplaced not on the network
+slip | A1M Jct 58 Northbound Entry Slip Road Carriageway Closure | placed A1(M)/northbound/J57-J58
+slip | A1M Jct 59 Northbound Exit Slip Road Carriageway Closure | placed A1(M)/northbound/J58-J59
+slip | A1M Jct 58 Northbound Entry Slip Road Carriageway Closure | placed A1(M)/northbound/J57-J58
+slip | A1M Jct 59 Northbound Exit Slip Road Carriageway Closure | placed A1(M)/northbound/J58-J59
+slip | M5 southbound Jct 3 entry slip road closure | placed M5/southbound/J2-J3
+mainline | A45 / A46  both directions Festival roundabout partial roundabout carriageway closure (eastern side) | unplaced not on the network
+slip | A14 eastbound  Jct 55 entry slip road closure | placed A14/eastbound/J54-J55
+mainline | M54 eastbound Jct 3 to Jct 2 carriageway closure | placed M54/eastbound/J3-J2
+mainline | M54 eastbound Jct 3 to Jct 2 carriageway closure | placed M54/eastbound/J3-J2
+mainline | M54 eastbound Jct 3 to Jct 2 carriageway closure | placed M54/eastbound/J3-J2
+slip | A66 Yarm Road eastbound exit slip road closure | unplaced not on the network
+slip | A66 Yarm Road eastbound entry slip road closure | unplaced not on the network
+slip | A66 Boathouse eastbound exit slip road closure | unplaced not on the network
+slip | A66 Boathouse eastbound exit slip road closure | unplaced not on the network
+slip | A66 Yarm Road eastbound exit slip road closure | unplaced not on the network
+mainline | A11 northbound A1075 to Attleborough carriageway closure | unplaced not on the network
+mainline | A11 northbound A1075 to Attleborough carriageway closure | unplaced not on the network
+slip | M25 Clockwise Jct 22 Entry Slip road closure | placed M25/clockwise/J21A-J22
+slip | M61 Southbound Jct 3 exit slip road closure | placed M61/southbound/J4-J3
+slip | M61 Southbound Jct 3 exit slip road closure | placed M61/southbound/J4-J3
+slip | M61 Southbound Jct 3 exit slip road closure | placed M61/southbound/J4-J3
+slip | A45 clockwise M42 Jct 6 (Bickenhill Interchange) partial roundabout closure (from the M42 northbound entry slip to the M42 southbound exit slip) | unplaced not on the network
+mainline | A34 northbound Marcham to Abingdon carriageway closure | unplaced not on the network
+mainline | A34 northbound Marcham to Abingdon carriageway closure | unplaced not on the network
+mainline | A34 northbound Marcham to Abingdon carriageway closure | unplaced not on the network
+mainline | A34 northbound Marcham to Abingdon carriageway closure | unplaced not on the network
+mainline | A34 northbound Marcham to Abingdon carriageway closure | unplaced not on the network
+mainline | A34 northbound Speen to Donnington carriageway closure | unplaced not on the network
+slip | M1 northbound Jct 23 entry slip road closure | placed M1/northbound/J22-J23
+slip | M1 northbound Jct 23 exit slip road closure | placed M1/northbound/J22-J23
+slip | M6 southbound M1 Jct 19 link road closure | placed M6/southbound/J1-M1/A14
+slip | A1 Jct 80 northbound exit slip road closure (1) | unplaced not on the network
+slip | A1 Jct 80 southbound exit slip road closure (1) | unplaced not on the network
+slip | A1 Jct 80 southbound exit slip road closure (1) | unplaced not on the network
+slip | A1 Jct 80 northbound exit slip road closure (1) | unplaced not on the network
+slip | M1 southbound Jct 12 Toddington exit slip road closure | placed M1/southbound/J13-J12
+slip | M62 eastbound Jct 34 entry slip road closure 24/7 | placed M62/eastbound/J33-J34
+slip | M62 eastbound Jct 34 entry slip road closure 24/7 | placed M62/eastbound/J33-J34
+mainline | A46 northbound Skellingthorpe Roundabout to Carholme Roundabout carriageway closure | unplaced not on the network
+mainline | A14 Brampton Hut roundabout partial closure between A141 | unplaced no direction
+mainline | A14 Brampton Hut roundabout partial closure between A141 | unplaced no direction
+mainline | A43 northbound Oxford Road Roundabout to Northampton Road Roundabout carriageway closure | unplaced not on the network
+slip | M62 westbound Jct 37 entry slip road closure | placed M62/westbound/J38-J37
+slip | M62 westbound Jct 37 entry slip road closure | placed M62/westbound/J38-J37
+slip | M54 eastbound Jct 1 exit slip road closure | placed M54/eastbound/J2-J1
+slip | A1 northbound Edworth exit slip road closure | unplaced not on the network
+slip | A1 northbound Edworth entry slip road closure | unplaced not on the network
+slip | A38 northbound Streethay entry slip road closure | unplaced not on the network
+mainline | A38 northbound Cappers Lane to Hilliards Cross carriageway closure | unplaced not on the network
+slip | A14 westbound Jct 32 entry slip road closure | placed A14/westbound/J33-J32
+slip | M25 Anticlockwise Jct 27 exit slip closure | placed M25/anti-clockwise/J28-J27
+slip | A1 southbound Jct 38 exit slip road closure | unplaced not on the network
+slip | A1 southbound Jct 38 entry slip road closure | unplaced not on the network
+slip | A27 westbound Devils Dyke entry slip road closure | unplaced not on the network
+slip | A27 westbound Devils Dyke exit slip road closure | unplaced not on the network
+mainline | M25 Anti-Clockwise Jct 9 to Jct 8 Carriageway Closure | placed M25/anti-clockwise/J9-J8
+slip | A1M southbound Jct 15 exit slip road closure | placed A1(M)/southbound/J16-J15
+slip | M56 Eastbound Jct 6 Carriageway Closure between exit and entry slips | placed M56/eastbound/J7-J6
+slip | M56 Eastbound Jct 6 Carriageway Closure between exit and entry slips | placed M56/eastbound/J7-J6
+slip | M1 southbound Jct 31 exit slip road closure | placed M1/southbound/J32-J31
+slip | A19/A1130 Mandale Interchange.  Northbound Exit Slip Road Closure. | unplaced not on the network
+slip | A19/A1130 Mandale Interchange.  Southbound Entry Slip Road Closure. | unplaced not on the network
+mainline | A494 Eastbound Park Gate to M56 Jct 15 carriageway closure | unplaced not on the network
+slip | M56 Eastbound Jct 16 entry slip road closure | unplaced not on the network
+mainline | A36 both directions Beckington to Warminster Bath Road carriageway closure | unplaced not on the network
+slip | M62 westbound Jct 31 entry slip road closure | placed M62/westbound/J32-J31
+slip | M57 Northbound Jct 2 exit slip road closure | placed M57/northbound/J1-J2
+mainline | M61 Northbound Jct 9 to M6 Jct 30 carriageway closure | placed M61/northbound/J9-M6
+mainline | M61 Northbound Jct 9 to M6 Jct 30 carriageway closure | placed M61/northbound/J9-M6
+mainline | M61 Northbound Jct 9 to M6 Jct 30 carriageway closure | placed M61/northbound/J9-M6
+mainline | M61 Northbound Jct 9 to M6 Jct 30 carriageway closure | placed M61/northbound/J9-M6
+slip | M40 Southbound, Jct 9, entry slip road closure. | placed M40/southbound/J10-J9
+slip | M18 southbound Jct 5 exit slip road closure (top section) | placed M18/southbound/J6-J5
+mainline | A249 northbound Key Street | unplaced not on the network
+mainline | A5 both directions Weeford Interchange to Mile Oak carriageway closure | unplaced not on the network
+slip | M6 Northbound Jct 24 entry slip road closure | placed M6/northbound/J23-J24
+slip | M6 Southbound Jct 33 Entry slip road closure | placed M6/southbound/J34-J33
+slip | A1 southbound Long Bennington entry slip road closure | unplaced not on the network
+mainline | A1 southbound Newark to Barrowby carriageway closure | unplaced not on the network
+slip | A1 southbound Barrowby exit slip road closure | unplaced not on the network
+slip | A46 northbound Binley between the exit and entry slips carriageway closure | unplaced not on the network
+slip | A46 southbound Binley between the exit and entry slips carriageway closure | unplaced not on the network
+slip | M40 southbound, Jct 1a exit slip road closure | placed M40/southbound/J2-J1A
+mainline | A38 eastbound Carkeel roundabout to Saltash Tunnel carriageway closed | unplaced not on the network
+slip | M6 Southbound Jct 17 entry slip road closure | placed M6/southbound/J18-J17
+slip | M1 southbound Jct 23a exit slip road closure | placed M1/southbound/J24-J23A
+slip | M4 eastbound Jct 12 entry slip road closure | placed M4/eastbound/J13-J12
+slip | M4 eastbound Jct 12 entry slip road closure | placed M4/eastbound/J13-J12
+slip | A3M southbound Jct 4 entry slip road closure | placed A3(M)/southbound/J3-J4
+slip | M4 westbound Jct 20 exit slip road to M5 northbound Jct 15 - carriageway closed | placed M4/westbound/J19-J20
+slip | A180 eastbound Great coates exit slip road closure | unplaced not on the network
+mainline | A38 westbound Saltash Tunnel to Carkeel Roundabout carriageway closed | unplaced not on the network
+slip | M20 eastbound Jct 12 between exit and entry slip road carriageway closure | placed M20/eastbound/J11A-J12
+slip | A3 northbound Hazel Grove entry slip road closure | unplaced not on the network
+slip | M65 East and Westbound Jct 5 slips and approach roads - 24 hr narrow lanes, speed restrictions and carriageway closures | placed M65/eastbound/J4-J5 M65/westbound/J6-J5
+slip | M25 Clockwise Jct 27 to Jct 28 carriageway, link road, exit and entry slip road closure, | placed M25/clockwise/J26-J27
+mainline | A27 eastbound Warblington to Stockbridge roundabout carriageway closure | unplaced not on the network
+slip | A183 Southbound Chester Road Entry Slip Road Closure | unplaced not on the network
+slip | M62 Westbound Jct 20 exit slip road closure | placed M62/westbound/J21-J20
+slip | A27 westbound Temple Bar entry slip road closure | unplaced not on the network
+slip | A27 westbound Temple Bar exit slip road closure | unplaced not on the network
+slip | A14 westbound Jct 52 entry slip road closure | placed A14/westbound/J53-J52
+slip | A14 eastbound Jct 19A exit slip road closure | placed A14/eastbound/J19-J19A
+slip | M6 Northbound Jct 26 entry slip road closure | placed M6/northbound/J25-J26
+mainline | A282 Northbound Dartford Crossing West Tunnel closure | unplaced not on the network
+slip | M1 southbound Jct 12 Toddington entry slip road closure | placed M1/southbound/J13-J12
+slip | M1 southbound Jct 12 Toddington exit slip road closure | placed M1/southbound/J13-J12
+slip | M1 southbound Jct 12 Toddington exit slip road closure | placed M1/southbound/J13-J12
+slip | M1 southbound Jct 12 Toddington exit slip road closure | placed M1/southbound/J13-J12
+slip | M27 westbound Jct 1 exit slip road closure | placed M27/westbound/J2-J1
+mainline | M54 eastbound Jct 3 to Jct 2 carriageway closure | placed M54/eastbound/J3-J2
+mainline | A1 southbound Wansford to Oundle Road carriageway closure | unplaced not on the network
+mainline | A1 southbound Wansford to Oundle Road carriageway closure | unplaced not on the network
+slip | A1M Jct 58 Northbound Entry Slip Road Carriageway Closure | placed A1(M)/northbound/J57-J58
+slip | A1M Jct 59 Northbound Exit Slip Road Carriageway Closure | placed A1(M)/northbound/J58-J59
+mainline | A590 Eastbound and Westbound Brettargh Holt Rbt to Low Lorton Lane closure leading to carriageway closure | unplaced not on the network
+slip | A590 Northbound exit slip closure | unplaced not on the network
+mainline | A590 Eastbound and Westbound Brettargh Holt Rbt to Low Lorton Lane closure leading to carriageway closure | unplaced not on the network
+slip | A590 Northbound exit slip closure | unplaced not on the network
+slip | M56 Eastbound Jct 14 entry slip road closure | placed M56/eastbound/J15-J14
+mainline | A417 southbound from Air Balloon Roundabout to Elkstone Carriageway Closure | unplaced not on the network
+mainline | A45 both directions Stanwick to Raunds carriageway closure | unplaced not on the network
+slip | M6 Northbound Jct 32 entry slip road closure | placed M6/northbound/J31A-J32
+slip | M55 Eastbound Jct 1 carriageway closure (SB traffic to go up and over the slips and NB traffic sent North on A6) | placed M55/eastbound/J2-J1
+slip | M6 Northbound Jct 32 entry slip road closure | placed M6/northbound/J31A-J32
+slip | M55 Eastbound Jct 1 carriageway closure (SB traffic to go up and over the slips and NB traffic sent North on A6) | placed M55/eastbound/J2-J1
+mainline | A303 Westbound Podimore to Ilchester carriageway closure | unplaced not on the network
+slip | M62 eastbound Jct 38 exit slip road closure | placed M62/eastbound/J37-J38
+slip | M42 northbound Jct 3a link road closure | placed M42/northbound/J3-J3A
+slip | M40 northbound to M42 northbound link road closure | placed M40/northbound/J16-M42
+slip | M42 northbound Jct 3a link road closure | placed M42/northbound/J3-J3A
+slip | M40 northbound to M42 northbound link road closure | placed M40/northbound/J16-M42
+slip | A303 westbound Winchester Road entry slip road closure | unplaced not on the network
+mainline | A180 eastbound Stallingborough to Great Coates. carriageway closure | unplaced not on the network
+mainline | A180 eastbound Stallingborough to Great Coates. carriageway closure | unplaced not on the network
+slip | A180 eastbound Great coates exit slip road closure | unplaced not on the network
+slip | A180 eastbound Great coates exit slip road closure | unplaced not on the network
+mainline | A180 eastbound Stallingborough to Great Coates. carriageway closure | unplaced not on the network
+slip | A696 Kenton Bankfoot eastbound exit slip road closure | unplaced not on the network
+slip | A696 Callerton eastbound entry slip road closure | unplaced not on the network
+slip | A696 Kenton Bankfoot eastbound entry slip road closure | unplaced not on the network
+mainline | A64 eastbound Headley Bar to Tadcaster carriageway closure | unplaced not on the network
+mainline | A64 eastbound Headley Bar to Tadcaster carriageway closure | unplaced not on the network
+mainline | A64 eastbound Headley Bar to Tadcaster carriageway closure | unplaced not on the network
+mainline | M61 Northbound Jct 9 to M6 Jct 30 carriageway closure | placed M61/northbound/J9-M6
+mainline | M61 Northbound Jct 9 to M6 Jct 30 carriageway closure | placed M61/northbound/J9-M6
+mainline | A160 westbound Manby to Eastfield Rd carriageway closure | unplaced not on the network
+slip | M6 Southbound Jct 17 entry slip road closure | placed M6/southbound/J18-J17
+slip | A1(M) northbound Jct 8 exit slip road closure | placed A1(M)/northbound/J7-J8
+slip | A1(M) northbound Jct 8 exit slip road closure | placed A1(M)/northbound/J7-J8
+slip | A38 eastbound Island Shop exit slip road closed | unplaced not on the network
+mainline | A500 both directions Campbell Road over bridge carriageway closure | unplaced not on the network
+mainline | A43 northbound Oxford Road Roundabout to Northampton Road Roundabout carriageway closure | unplaced not on the network
+slip | M61 Southbound Jct 3 exit slip road closure | placed M61/southbound/J4-J3
+slip | M61 Southbound Jct 3 exit slip road closure | placed M61/southbound/J4-J3
+slip | M621 anti-clockwise jct 4 entry slip road closure | unplaced not on the network
+slip | M621 anti-clockwise jct 4 entry slip road closure | unplaced not on the network
+mainline | A56 Southbound Huncoats to Rising Bridge carriageway closure | unplaced not on the network
+slip | A56 Southbound Huncoats entry slip road closure | unplaced not on the network
+mainline | A1 southbound layby closure | unplaced not on the network
+slip | A1 southbound Coddington exit slip road closure | unplaced not on the network
+slip | A1 southbound Balderton exit slip road closure | unplaced not on the network
+slip | A1 southbound Gonerby Moor exit slip road closure | unplaced not on the network
+mainline | A1 southbound layby closure | unplaced not on the network
+slip | A1 southbound Coddington exit slip road closure | unplaced not on the network
+slip | A1 southbound Balderton exit slip road closure | unplaced not on the network
+slip | A1 southbound Long Bennington entry slip road closure | unplaced not on the network
+mainline | A1 southbound Newark to Barrowby carriageway closure | unplaced not on the network
+slip | A1 southbound Barrowby exit slip road closure | unplaced not on the network
+slip | A1 southbound Gonerby Moor exit slip road closure | unplaced not on the network
+mainline | A34 northbound Marcham to Abingdon carriageway closure | unplaced not on the network
+slip | A303 eastbound Deptford interchange entry slip carriageway closure | unplaced not on the network
+slip | M40 Northbound Jct 14 entry slip road closure | placed M40/northbound/J13-J14
+mainline | A66 Eastbound Jct 40 to Kemplay bank carriageway closure | unplaced not on the network
+slip | A47 eastbound Plantation road and A1140 entry and exit slips roads closures | unplaced not on the network
+slip | A47 westbound Blofield B1140 and Yarmouth road entry and exit slip road closure | unplaced not on the network
+slip | A1 southbound Jct 38 entry slip road closure | unplaced not on the network
+slip | A1 southbound Jct 38 exit slip road closure | unplaced not on the network
+mainline | A46 northbound Binley Jct to M69 Jct 2 carriageway closure | unplaced not on the network
+mainline | A46 northbound Binley Jct to M69 Jct 2 carriageway closure | unplaced not on the network
+slip | A14 eastbound Jct 18 exit slip road closure | placed A14/eastbound/J17-J18
+slip | A14 eastbound Jct 18 exit slip road closure | placed A14/eastbound/J17-J18
+mainline | M11 southbound Jct 11 to Jct 10 carriageway closure | placed M11/southbound/J11-J10
+mainline | A36 both directions Alderbury to West Wellow - carriageway closure | unplaced not on the network
+mainline | A417 northbound from Burford Road to Air Balloon Roundabout Carriageway Closure | unplaced not on the network
+slip | M55 Eastbound Jct 4 carriageway closure (traffic to go up and over the slips) | placed M55/eastbound/J4-J3
+mainline | A11 northbound A1075 to Attleborough carriageway closure | unplaced not on the network
+mainline | A11 northbound A1075 to Attleborough carriageway closure | unplaced not on the network
+mainline | A47 both directions Gapton Hall Roundabout to Runham Roundabout carriageway closure | unplaced not on the network
+mainline | A34 northbound Speen to Donnington carriageway closure | unplaced not on the network
+slip | M53 Southbound Jct 8 exit slip road closure | placed M53/southbound/J7-J8
+slip | A1M southbound Jct 15 exit slip road closure | placed A1(M)/southbound/J16-J15
+slip | M1 northbound Jct 25 entry slip road closure | placed M1/northbound/J24A-J25
+mainline | A5 both directions Weeford Interchange to Mile Oak carriageway closure | unplaced not on the network
+slip | A66 Yarm Road eastbound entry slip road closure | unplaced not on the network
+slip | A66 Yarm Road eastbound exit slip road closure | unplaced not on the network
+slip | A66 Yarm Road eastbound entry slip road closure | unplaced not on the network
+slip | A66 Boathouse eastbound exit slip road closure | unplaced not on the network
+mainline | A34 southbound Hinksey Hill to Marcham carriageway closure | unplaced not on the network
+slip | M62 Eastbound Jct 11 exit slip road closure | placed M62/eastbound/J10-J11
+mainline | A249 northbound Key Street | unplaced not on the network
+slip | M56 Eastbound Jct 6 Carriageway Closure between exit and entry slips | placed M56/eastbound/J7-J6
+slip | A19/A1130 Mandale Interchange.  Southbound Entry Slip Road Closure. | unplaced not on the network
+slip | A19/A1130 Mandale Interchange.  Northbound Exit Slip Road Closure. | unplaced not on the network
+slip | M50 eastbound Jct 1 exit slip road closure | placed M50/eastbound/J2-J1
+slip | M50 eastbound Jct 1 exit slip road closure | placed M50/eastbound/J2-J1
+slip | M50 eastbound Jct 1 exit slip road closure | placed M50/eastbound/J2-J1
+slip | M50 eastbound Jct 1 entry slip road closure | placed M50/eastbound/J2-J1
+slip | M50 eastbound Jct 1 entry slip road closure | placed M50/eastbound/J2-J1
+slip | M50 eastbound Jct 1 entry slip road closure | placed M50/eastbound/J2-J1
+slip | M18 southbound Jct 5 exit slip road closure (top section) | placed M18/southbound/J6-J5
+slip | A45 southbound Barnes Meadow mini exit slip road closure | unplaced not on the network
+slip | A45 southbound Barnes Meadow to Brackmills link road closure | unplaced not on the network
+mainline | A14 Brampton Hut roundabout partial closure between A141 | unplaced no direction
+mainline | A14 Brampton Hut roundabout partial closure between A141 | unplaced no direction
+mainline | M25 Anti-clockwise Jct 6 to Jct 5 and M26 Eastbound M25 Jct 5 to Jct 2A carriageway closure | placed M25/anti-clockwise/J6-J5
+slip | M25 Anti-clockwise Jct 4 entry slip road closure | placed M25/anti-clockwise/J5-J4
+mainline | M61 Northbound Jct 9 to M6 Jct 30 carriageway closure | placed M61/northbound/J9-M6
+slip | A46 northbound Binley between the exit and entry slips carriageway closure | unplaced not on the network
+slip | A46 southbound Binley between the exit and entry slips carriageway closure | unplaced not on the network
+mainline | A663 Eastbound Broadgate carriageway closure | unplaced not on the network
+mainline | A45 eastbound M42 Jct 6 roundabout to Stonebridge roundabout carriageway closure | unplaced not on the network
+slip | M61 northbound jct 9 entry slip road closure | placed M61/northbound/J8-J9
+mainline | M61 northbound jct 9 to M6 carriageway closure | placed M61/northbound/J9-M6
+slip | M11 southbound Jct 12 exit slip road closure | placed M11/southbound/J13-J12
+slip | A50 eastbound to A6 northbound exit slip road closure | unplaced not on the network
+slip | A38 southbound Hilliard's Cross entry slip road closure | unplaced not on the network
+slip | M25 Anti-clockwise Jct 30 exit slip road closure | placed M25/anti-clockwise/J30-J29
+slip | M25 Anti-clockwise Jct 30 exit slip road closure | placed M25/anti-clockwise/J30-J29
+mainline | A31 both directions Canford to Roundhouse carriageway closure | unplaced not on the network
+slip | M1 southbound Jct 35A entry slip road closure | placed M1/southbound/J36-J35A

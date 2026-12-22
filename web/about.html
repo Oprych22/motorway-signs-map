@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-GB" class="reading">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About Motorway signs: data, limits and questions</title>
+    <meta name="description" content="Where the live map of England's motorway signs gets its data, how new it is, what the red lines mean, and what is missing. With answers to common questions." />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#1F4E9C" />
+    <script src="/theme.js"></script>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/about.ts"></script>
+  </head>
+  <body>
+    <header>
+      <svg class="mark" viewBox="0 0 30 20" aria-hidden="true">
+        <rect width="30" height="20" rx="2" fill="#6E747A" />
+        <rect x="2" y="2" width="26" height="16" fill="#111111" />
+        <path d="M6 7h18M6 13h12" stroke="#FFB21E" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0 3" />
+      </svg>
+      <a class="name" href="/">Motorway signs</a>
+      <button type="button" id="menu" aria-label="Pages" aria-controls="pages" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+      </button>
+      <nav id="pages" aria-label="Pages">
+        <a href="/">Map</a>
+        <a href="/problem-areas.html">Problem areas</a>
+        <a href="/about.html" aria-current="page">About</a>
+      </nav>
+      <button type="button" id="theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="moon" d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z" />
+          <path class="sun" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+        </svg>
+      </button>
+    </header>
+    <main>
+      <h1>About this map</h1>
+      <p class="lead">Motorway signs shows the electronic signs on England's motorways and other main roads, and what each one says. It also reads the traffic from them: where a sign warns of a queue on a motorway or on the A14, the map shows a queue.</p>
+      <p class="warning">Do not use it while driving, and do not rely on it for your safety. Follow the signs on the road.</p>
+      <div class="columns">
+        <div>
+          <section>
+            <h2>What the map shows</h2>
+            <ul class="legend">
+              <li><span class="swatch" data-trouble="queue"></span>A queue</li>
+              <li><span class="swatch" data-trouble="slow"></span>Slow traffic</li>
+              <li><span class="swatch" data-trouble="closed"></span>Closed</li>
+            </ul>
+            <p>Each line lies on the stretch of road that the warning is about. An amber light is a sign that says something. Closer in, each sign stands beside its own carriageway, amber when it is lit and dark when it is blank. Pick one to read its board. Closer still are the emergency refuge areas and phones beside the road, with a switch to hide them.</p>
+            <!-- roadworks -->
+            <p>As close as that, small grey marks show roadworks on other roads that hold drivers up: closed roads, temporary traffic lights, stop and go boards and closed lanes. They have a switch too.</p>
+            <!-- end of roadworks -->
+            <p>The bar under the map goes back in time. <a href="/problem-areas.html">Problem areas</a> lists the stretches that queue most, and when.</p>
+          </section>
+          <section>
+            <h2>Where the data comes from</h2>
+            <dl>
+              <dt>Signs</dt>
+              <dd>National Highways, read every minute. There are about 3,900 signs.</dd>
+              <dt>Closures</dt>
+              <dd>National Highways: planned closures are read every hour, emergency closures every two minutes.</dd>
+              <dt>Temporary speed limits</dt>
+              <dd>National Highways: limits set on the signs are read every two minutes, limits at roadworks every hour. The number on the map is a compulsory limit, on the part of the road that has it. Advisory limits are on the card only.</dd>
+              <dt>Diversions</dt>
+              <dd>National Highways' emergency diversion routes, read on 19 December 2026. Data derived from Ordnance Survey Highway Network, Subject to Crown copyright and database rights 2024. Ordnance Survey Licence: AC0000827444. Published under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</dd>
+              <dt>Floods</dt>
+              <dd>The Environment Agency, read every 15 minutes. This uses Environment Agency flood and river level data from the real-time data API (Beta).</dd>
+              <dt>Refuge areas and emergency phones</dt>
+              <dd>National Highways, read once, on 19 December 2026. The data does not tell whether a phone works.</dd>
+              <!-- roadworks -->
+              <dt>Local roadworks</dt>
+              <dd>Street Manager, the service of the Department for Transport in which councils and utility companies report their works. It sends us every change, and the map follows every 15 minutes. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</dd>
+              <!-- end of roadworks -->
+              <dt>Queues and slow traffic</dt>
+              <dd>Worked out here from the words and the journey times on the signs. Nobody measures them for this site.</dd>
+              <dt>The map itself</dt>
+              <dd><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></dd>
+            </dl>
+          </section>
+          <section>
+            <h2>What is missing</h2>
+            <ul>
+              <li>Signs in Wales, Scotland and Northern Ireland.</li>
+              <li>Messages that National Highways calls instructional. It leaves them out of its data, so a sign on the road can say more than it does here.</li>
+              <li>Emergency closures on slip roads, on link roads and within a junction.</li>
+              <li>Many temporary speed limits: those on slip roads, on link roads, within a junction and on roads that the map does not follow. No number does not mean no limit.</li>
+              <li>Closures on the A282, the road of the Dartford Crossing.</li>
+              <li>Most diversions. A closed road shows National Highways' emergency route only when the closure is unplanned, and only for about a third of the motorway stretches, and never on the A14. Planned closures have other diversions, which are not here.</li>
+              <li>Queues that no sign mentions, and queues on A roads. The A14 is the only one with red lines so far, because it has numbered junctions like a motorway. Signs on the others are on the map with their words.</li>
+              <!-- roadworks -->
+              <li>Some local roadworks. Those on pavements and verges, and those that leave the road free, are left out, and so are works more than 3 days past their planned end. Works that began before we started to listen may be missing, and half of all starts are reported more than 15 minutes late.</li>
+              <!-- end of roadworks -->
+              <li>Closures that are only on a sign that nobody has changed for 12 hours. Such a sign may have been forgotten. The closures that National Highways lists are shown for as long as they last.</li>
+            </ul>
+          </section>
+        </div>
+        <section id="questions">
+          <h2>Questions</h2>
+          <h3>Is the map live?</h3>
+          <p>Yes. The signs are read every minute, and the open page looks for news every 30 seconds. National Highways itself sends out changes about every five minutes, so the map can be some minutes behind the road. The top of the map says when it was last updated.</p>
+          <h3>Why does a sign say something on the road but not on the map?</h3>
+          <p>National Highways leaves some messages out of its data, the ones that it calls instructional. Or the sign has only just changed. The sign on the road is always the one to follow.</p>
+          <h3>What do the red lines on the map mean?</h3>
+          <p>They show trouble read from the signs. A solid line is a queue, a dashed line is slow traffic and a hatched line is a closed road. A motorway without a red line has no warning on its signs, which does not prove that it is clear. Of the other roads only the A14 has these lines.</p>
+          <h3>Why is a road closure missing?</h3>
+          <p>Emergency closures on slip roads, on link roads and within a junction are left out, and so are closures on the A282 at the Dartford Crossing. A planned closure only counts as closed once National Highways reports it as active, which can be an hour or two after its published start.</p>
+          <h3>Does the map show diversions?</h3>
+          <p>Sometimes. When a motorway closes without a plan, the card of the closed stretch can show National Highways' emergency route and the symbol to follow. It needs two signs that name the closed stretch, or an emergency closure from National Highways, and it shows nothing where a planned closure may be the reason. The route may not be in use, and it may not suit every vehicle. Follow the signs on the road.</p>
+          <h3>Does it cover Scotland, Wales or Northern Ireland?</h3>
+          <p>No. The signs come from National Highways, which covers England only.</p>
+          <h3>Can I see what the signs said earlier?</h3>
+          <p>Yes, back to 18 December 2026, when the collection began. Use the bar under the map, or the clock button on a phone. There are gaps where nothing is known, and those are hatched on the bar.</p>
+          <h3>Who runs this site, and does it track me?</h3>
+          <p>Bromputers built it and runs it. It is not a National Highways site. It has no cookies, no analytics and nothing from other sites. If you choose the day or night colours, your own browser remembers that choice.</p>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <span>Powered by National Highways' Transport Data Feeds</span>
+      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+      <a href="https://bromputers.co.uk">Website built and run by Bromputers</a>
+    </footer>
+  </body>
+</html>

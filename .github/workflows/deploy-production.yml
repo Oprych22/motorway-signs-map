@@ -1,0 +1,94 @@
+name: Deploy production
+
+# Started by hand, from master, and only for a commit that CI has already put on staging.
+# Start it with: gh workflow run deploy-production.yml --ref master
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository_id == '1498328172' # the private repo that deploys
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Only from master
+        if: github.ref != 'refs/heads/master'
+        run: |
+          echo "::error::Production deploys only from master"
+          exit 1
+      - name: Only after staging is green for this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          result=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA&branch=master&event=push&per_page=1" \
+            --jq '.workflow_runs[0].conclusion // "missing or unfinished"')
+          if [ "$result" != success ]; then
+            echo "::error::CI for $GITHUB_SHA is: $result"
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Stacks
+        run: |
+          stacks=$(npx tsx --eval "import { stacksOf, production } from './infra/config.ts'; console.log(stacksOf(production).join(' '))")
+          site=$(npx tsx --eval "import { production } from './infra/config.ts'; console.log(production.site ? 'yes' : 'no')")
+          echo "STACKS=$stacks" >> "$GITHUB_ENV"
+          echo "SITE=$site" >> "$GITHUB_ENV"
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.PRODUCTION_ROLE_ARN }}
+          aws-region: eu-north-1
+      - name: Diff
+        run: |
+          read -ra stacks <<< "$STACKS"
+          npx cdk diff "${stacks[@]}"
+      - name: Deploy
+        run: |
+          read -ra stacks <<< "$STACKS"
+          npx cdk deploy "${stacks[@]}" --require-approval never
+      # Only once infra/config.ts gives production a site: that is the launch, see the RUNBOOK.
+      - name: Page
+        if: env.SITE == 'yes'
+        run: scripts/deploy-site.sh production
+      # Empty since the launch, as the site is open to everyone. Needed again only with `password: true` in infra/config.ts.
+      - name: Smoke test
+        env:
+          SITE_PASSWORD: ${{ secrets.PRODUCTION_SITE_PASSWORD }}
+        run: scripts/smoke.sh production

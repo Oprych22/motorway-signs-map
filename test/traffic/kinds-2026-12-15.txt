@@ -1,0 +1,659 @@
+closed | - | M42 J6 / NO ACCESS / TO A45 EAST
+closed | - | M69 J1 / CLOSED
+closed | closed | A1 CLOSED / AFTER A47
+closed | closed | A14 J8-J3 / closed
+closed | closed | A14 closed / after A143 / Bury se
+closed | closed | A249 CLOSED / AFTER A2
+closed | closed | A46 CLOSED / AFTER A420
+closed | closed | A52 closed / after A6464
+closed | closed | BLACKWALL TUNNEL / CLOSED - DIVERSION / VIA SILVERTOWN TNL
+closed | closed | M4 J11-J12 / Reading (S) / closed
+closed | closed | M48 J1-J2 / CLOSED
+delay | slow | A1(M) J42-J45 / 30 MINS DELAY
+delay | slow | A14 J55-J54 / 15 MINS DELAY
+delay | slow | M25 J7-J5 / 15 MINS DELAY
+delay | slow | M25 J8-J5 / 1 HR DELAY
+delay | slow | M6 J18-J16 / DELAYS
+delay | slow | M62 J22-J18 / 15 MINS DELAY
+incident | - | OBSTRUCTION / ON SLIP ROAD
+incident | - | Obstruction / on slip road
+incident | slow | INCIDENT / SLOW DOWN
+incident | slow | REPORT OF / COLLISION
+incident | slow | REPORT OF / OBSTRUCTION
+incident | slow | REPORT OF / PEDESTRIANS
+incident | slow | Report of / collision
+incident | slow | Report of / debris
+incident | slow | Report of / obstruction
+incident | slow | STRANDED / VEHICLE-SLOW
+incident | slow | Stranded / vehicle-SLOW
+information | - | A2 COBHAM / SVCS CLOSED
+information | - | A303 WEST / STONEHENGE / 21-22 DEC / EXPECT DELAY
+information | - | BLACKWALL / TUNNEL SOUTH / 79HR CLOSURE
+information | - | Caution / [hca1]
+information | - | DART CHARGE / PAY ONLINE
+information | - | DON'T HOG THE / MIDDLE LANE
+information | - | M48 BRIDGE / HGVS USE M4
+information | - | M48 BRIDGE / WEIGHT LIMIT
+information | - | M48 BRIDGE / WEIGHT LIMIT / HGVS USE / M4 WEST
+information | - | M48 BRIDGE / WEIGHT LIMIT / HGVS USE M4 WEST
+information | - | M48 HGVS / USE M49/M4
+information | - | M5 J1 18 DEC / DELAYS 5-8PM
+information | - | M5 J1 18 Dec / EXPECT / PM DELAYS
+information | - | M5 J1 FOOTBALL / 18 DEC EVENING / EXPECT DELAYS
+information | - | M6 TOLL CLEAR
+information | - | PAY DART CHARGE / BY MIDNIGHT / TOMORROW
+information | - | PAY DART CHARGE / ONLINE BY / MIDNIGHT TOMORROW
+information | - | SAFE TYRES / SAVE LIVES
+journeyTime | - | 15A 10 mins / J13 30 mins / J11 44 mins
+journeyTime | - | J10 17 MINS / J12 25 MINS
+journeyTime | - | J10 17 MINS / J12 26 MINS
+journeyTime | - | J10 18 mins / J8 24 mins / J6 31 mins
+journeyTime | - | J10 22 mins / J6A 32 mins
+journeyTime | - | J10 23 mins / J6A 33 mins
+journeyTime | - | J10 27 mins / J8 33 mins / J6 40 mins
+journeyTime | - | J10 3 MINS / J12 14 MINS
+journeyTime | - | J10 30 mins / J8 36 mins / J6 43 mins
+journeyTime | - | J10 31 mins / J8 37 mins / J6 44 mins
+journeyTime | - | J10 4 MINS
+journeyTime | - | J10 5 MINS / J12 16 MINS
+journeyTime | - | J10 6 MINS
+journeyTime | - | J10 6 MINS / J12 18 MINS
+journeyTime | - | J10 7 MINS / J11 17 MINS / J15 35 MINS
+journeyTime | - | J10 7 MINS / J11 17 MINS / J15 36 MINS
+journeyTime | - | J10 8 MINS / J12 19 MINS
+journeyTime | - | J10 9 mins / J6 20 mins
+journeyTime | - | J10 9 mins / J6 21 mins
+journeyTime | - | J10 FOR A3 / 4 MINS
+journeyTime | - | J11 11 MINS / J15 31 MINS / J16 39 MINS
+journeyTime | - | J11 6 MINS / J8 18 MINS
+journeyTime | - | J11 6 mins / J12 10 mins
+journeyTime | - | J11 9 mins / J12 13 mins
+journeyTime | - | J11A 6 MINS / J11 9 MINS
+journeyTime | - | J12 / 6 miles / 8 mins
+journeyTime | - | J12 4 MINS / J14 7 MINS
+journeyTime | - | J12 4 MINS / J14 9 MINS
+journeyTime | - | J13 10 MINS / J15 28 MINS
+journeyTime | - | J13 11 MINS / J12 22 MINS
+journeyTime | - | J13 11 MINS / J15 29 MINS
+journeyTime | - | J13 17 mins / J6A 45 mins / J1 59 mins
+journeyTime | - | J13 18 MINS / J12 29 MINS
+journeyTime | - | J13 18 mins / J6A 46 mins / J1 60 mins
+journeyTime | - | J13 19 MINS / J15A 38 MINS
+journeyTime | - | J13 21 MINS / J15A 41 MINS
+journeyTime | - | J13 22 MINS / J15A 41 MINS
+journeyTime | - | J13 5 MINS / J11 21 MINS
+journeyTime | - | J13 5 MINS / J12 11 MINS
+journeyTime | - | J13 6 MINS / J11 22 MINS
+journeyTime | - | J13 WARWICK / 20 MINS
+journeyTime | - | J14 / 16 MILES / 17 MINS
+journeyTime | - | J15 10 MINS / J14 11 MINS / J12 20 MINS
+journeyTime | - | J15 10 mins / J15A 13 mins
+journeyTime | - | J15 12 MINS / J16 22 MINS / J21 37 MINS
+journeyTime | - | J15 12 mins / J16 21 mins / J19 38 mins
+journeyTime | - | J15 12 mins / J16 22 mins / J19 40 mins
+journeyTime | - | J15 13 MINS / J16 22 MINS / J21 38 MINS
+journeyTime | - | J15 13 MINS / J18 42 MINS
+journeyTime | - | J15 13 mins / J15A 16 mins
+journeyTime | - | J15 17 MINS / J19 26 MINS
+journeyTime | - | J15 17 mins / J14 28 mins / J12 39 mins
+journeyTime | - | J15 18 MINS / J19 27 MINS
+journeyTime | - | J15 21 MINS / J19 28 MINS
+journeyTime | - | J15 22 mins / J14 32 mins / J12 44 mins
+journeyTime | - | J15 3 mins / J18 9 mins / J21 19 mins
+journeyTime | - | J15 5 MINS / J13 23 MINS
+journeyTime | - | J15 5 MINS / J14 7 MINS
+journeyTime | - | J15 7 MINS / J13 25 MINS
+journeyTime | - | J15 9 MINS / J14 11 MINS / J12 20 MINS
+journeyTime | - | J15 9 MINS / J18 38 MINS
+journeyTime | - | J15A 10 mins / J13 29 mins / J11 43 mins
+journeyTime | - | J15A 12 mins / J13 31 mins / J11 46 mins
+journeyTime | - | J15A 16 mins / J13 36 mins / J11 50 mins
+journeyTime | - | J15A 5 mins / J13 24 mins / J11 38 mins
+journeyTime | - | J15A 5 mins / J13 25 mins / J11 39 mins
+journeyTime | - | J16 11 MINS / J15 17 MINS
+journeyTime | - | J16 11 mins / J19 29 mins / J20 34 mins
+journeyTime | - | J16 20 MINS / J15 29 MINS
+journeyTime | - | J16 5 MINS / J15 12 MINS
+journeyTime | - | J17 10 mins / J19 16 mins
+journeyTime | - | J17 11 mins / J19 16 mins
+journeyTime | - | J17 14 MINS / J15 31 MINS
+journeyTime | - | J17 14 mins / J19 20 mins
+journeyTime | - | J17 14 mins / J19 21 mins
+journeyTime | - | J17 3 MINS / J15 24 MINS
+journeyTime | - | J17 8 MINS / J19 13 MINS / J21 18 MINS
+journeyTime | - | J17 9 MINS / J19 13 MINS / J21 18 MINS
+journeyTime | - | J18 3 MINS / J21 11 MINS
+journeyTime | - | J18 4 MINS / J15 11 MINS
+journeyTime | - | J18 4 MINS / J15 12 MINS
+journeyTime | - | J18 5 MINS / J15 13 MINS
+journeyTime | - | J18 6 MINS / J21 14 MINS
+journeyTime | - | J18 7 mins
+journeyTime | - | J19 25 MINS / J20 30 MINS
+journeyTime | - | J19 4 MINS / J16 22 MINS
+journeyTime | - | J19 5 MINS / J15A 25 MINS
+journeyTime | - | J19 9 mins / J20 15 mins / J21A 28 mins
+journeyTime | - | J2 10 MINS / M6 17 MINS
+journeyTime | - | J2 3 MINS / J24 11 MINS
+journeyTime | - | J2 3 MINS / J24 12 MINS
+journeyTime | - | J2 3 MINS / J30 14 MINS
+journeyTime | - | J2 5 MINS / J30 17 MINS / J29 23 MINS
+journeyTime | - | J2 5 MINS / M6 12 MINS
+journeyTime | - | J2 6 MINS / M6 13 MINS
+journeyTime | - | J20 19 MINS / J18 24 MINS
+journeyTime | - | J20 6 MINS / J18 11 MINS / J16 19 MINS
+journeyTime | - | J20 9 mins / J21A 21 mins / J26 33 mins
+journeyTime | - | J21 12 MINS / J21A 15 MINS
+journeyTime | - | J21 16 MINS / J19 29 MINS
+journeyTime | - | J21 17 MINS / J19 31 MINS
+journeyTime | - | J21 2 MINS / J19 16 MINS
+journeyTime | - | J21 5 MINS / J23 13 MINS
+journeyTime | - | J21 6 MINS / J20 10 MINS
+journeyTime | - | J21 8 MINS / J20 12 MINS
+journeyTime | - | J21 8 MINS / J23 19 MINS
+journeyTime | - | J21A 5 MINS / J24 20 MINS
+journeyTime | - | J21A 6 MINS / J24 21 MINS
+journeyTime | - | J21A 6 mins / J20 13 mins / J19 18 mins
+journeyTime | - | J21A 6 mins / J20 13 mins / J19 19 mins
+journeyTime | - | J22 12 mins / J13 27 mins
+journeyTime | - | J22 2 MINS / J24 7 MINS
+journeyTime | - | J22 3 MINS / J24 8 MINS
+journeyTime | - | J22 4 MINS / J24 9 MINS
+journeyTime | - | J22 6 MINS / J24 16 MINS
+journeyTime | - | J22 7 MINS / J23 10 MINS / J24 13 MINS
+journeyTime | - | J23 26 MINS / J25 38 MINS
+journeyTime | - | J23 3 mins / J21A 7 mins / J20 14 mins
+journeyTime | - | J23 4 mins / J22 7 mins / J21 12 mins
+journeyTime | - | J23 4 mins / J25 7 mins / J26 9 mins
+journeyTime | - | J23 5 MINS / J24 8 MINS
+journeyTime | - | J23 6 MINS / J24 12 MINS
+journeyTime | - | J23 6 MINS / J24 13 MINS
+journeyTime | - | J23A 3 mins / J21 21 mins / J19 35 mins
+journeyTime | - | J23A 4 MINS / J21 21 MINS / J19 34 MINS
+journeyTime | - | J23A 7 MINS / J24 9 MINS
+journeyTime | - | J24 10 MINS / J21 15 MINS
+journeyTime | - | J24 3 MINS / J1 9 MINS
+journeyTime | - | J24 4 MINS / J1 9 MINS
+journeyTime | - | J24 4 MINS / J25 9 MINS / J28 23 MINS
+journeyTime | - | J24 5 MINS / J25 15 MINS / J27 26 MINS
+journeyTime | - | J24 5 MINS / J25 16 MINS / J27 27 MINS
+journeyTime | - | J24 6 MINS / J1 12 MINS
+journeyTime | - | J24 7 MINS / J21 12 MINS
+journeyTime | - | J24 7 mins / J23 10 mins / J21 18 mins
+journeyTime | - | J24 7 mins / J23 9 mins / J21 17 mins
+journeyTime | - | J24 8 MINS / J21 14 MINS
+journeyTime | - | J25 16 mins / J24A 21 mins / J21 43 mins
+journeyTime | - | J25 17 mins / J24A 22 mins / J21 43 mins
+journeyTime | - | J25 19 mins / J23A 27 mins / J21 45 mins
+journeyTime | - | J25 20 mins / J23A 28 mins / J21 47 mins
+journeyTime | - | J25 5 MINS / J23A 12 MINS
+journeyTime | - | J25 5 MINS / J28 20 MINS
+journeyTime | - | J25 5 mins / J23 13 mins / J21A 21 mins
+journeyTime | - | J25 6 mins / J28 21 mins / J30 38 mins
+journeyTime | - | J25 7 MINS / J23A 14 MINS
+journeyTime | - | J25 7 mins / J23 15 mins / J21A 22 mins
+journeyTime | - | J25 8 MINS / J23A 15 MINS
+journeyTime | - | J26 10 MINS / J29 20 MINS
+journeyTime | - | J26 13 MINS / J21A 25 MINS
+journeyTime | - | J26 13 mins / J24 20 mins / J20 36 mins
+journeyTime | - | J26 14 MINS / J21A 26 MINS
+journeyTime | - | J26 21 MINS / J29 32 MINS
+journeyTime | - | J26 24 MINS / J29 40 MINS
+journeyTime | - | J26 3 mins / J27 7 mins / J29 13 mins
+journeyTime | - | J26 4 mins / J29 16 mins / J32 24 mins
+journeyTime | - | J26 5 MINS / J29 15 MINS
+journeyTime | - | J26 6 MINS / J21A 16 MINS
+journeyTime | - | J26 6 MINS / J29 16 MINS
+journeyTime | - | J26 7 MINS / J20 30 MINS / J18 35 MINS
+journeyTime | - | J26 7 MINS / J20 31 MINS / J18 36 MINS
+journeyTime | - | J26 8 MINS / J21A 19 MINS
+journeyTime | - | J26 9 MINS / J21A 20 MINS
+journeyTime | - | J26 9 MINS / J29 19 MINS
+journeyTime | - | J28 10 MINS / J30 19 MINS
+journeyTime | - | J28 10 MINS / J32 34 MINS
+journeyTime | - | J28 10 mins / J25 26 mins / J24A 31 mins
+journeyTime | - | J28 10 mins / J30 19 mins
+journeyTime | - | J28 11 mins / J25 27 mins / J24A 32 mins
+journeyTime | - | J28 12 MINS / J32 36 MINS
+journeyTime | - | J28 15 mins / J25 31 mins / J23A 39 mins
+journeyTime | - | J28 16 mins / J25 32 mins / J23A 40 mins
+journeyTime | - | J28 21 mins / J25 37 mins / J23A 46 mins
+journeyTime | - | J28 25 mins / J25 41 mins / J23A 49 mins
+journeyTime | - | J28 5 MINS / J32 26 MINS
+journeyTime | - | J28 8 mins / J25 24 mins / J24A 29 mins
+journeyTime | - | J29 10 MINS / J26 22 MINS
+journeyTime | - | J29 10 MINS / J32 18 MINS
+journeyTime | - | J29 11 MINS / J26 23 MINS
+journeyTime | - | J29 11 MINS / J30 16 MINS
+journeyTime | - | J29 11 MINS / J30 17 MINS
+journeyTime | - | J29 11 MINS / J32 19 MINS
+journeyTime | - | J29 12 MINS / J32A 22 MINS
+journeyTime | - | J29 13 MINS / J32A 23 MINS
+journeyTime | - | J29 14 mins / J32 22 mins / J34 40 mins
+journeyTime | - | J29 14 mins / J32 22 mins / J34 41 mins
+journeyTime | - | J29 16 MINS / J30 17 MINS / J31 20 MINS
+journeyTime | - | J29 17 MINS / J30 18 MINS / J31 21 MINS
+journeyTime | - | J29 5 MINS / J30 11 MINS
+journeyTime | - | J29 6 MINS / J32 14 MINS
+journeyTime | - | J29 8 MINS / J32A 18 MINS
+journeyTime | - | J29 9 MINS / J26 21 MINS
+journeyTime | - | J29 9 MINS / J32A 18 MINS
+journeyTime | - | J29 CHESTERFIELD / 33 MINS
+journeyTime | - | J29 CHESTERFIELD / 34 MINS
+journeyTime | - | J3 11 MINS / J2 13 MINS / M1 J32 21 MINS
+journeyTime | - | J3 4 MINS / J3A 7 MINS
+journeyTime | - | J3 5 MINS / J3A 8 MINS
+journeyTime | - | J3 8 MINS / J3A 11 MINS
+journeyTime | - | J30 4 MINS / J29 5 MINS
+journeyTime | - | J30 5 MINS / J29 6 MINS
+journeyTime | - | J30 6 MINS / J29 7 MINS
+journeyTime | - | J30 9 MINS / J29 10 MINS
+journeyTime | - | J30 FOR M61 / 4 MINS
+journeyTime | - | J30 FOR M61 / 6 MINS
+journeyTime | - | J31 17 MINS / J22 33 MINS / J13 50 MINS
+journeyTime | - | J31 18 MINS / J22 34 MINS / J13 51 MINS
+journeyTime | - | J31 19 MINS / J22 35 MINS / J13 52 MINS
+journeyTime | - | J31 57 MINS / J22 73 MINS
+journeyTime | - | J32 11 MINS / J36 44 MINS
+journeyTime | - | J32 11 MINS / J36 45 MINS
+journeyTime | - | J32 11 mins / J34 17 mins / J36 24 mins
+journeyTime | - | J32 13 mins / J34 19 mins / J36 26 mins
+journeyTime | - | J32 14 MINS / J30 21 MINS
+journeyTime | - | J32 14 mins / J34 21 mins / J36 28 mins
+journeyTime | - | J32 16 MINS / J30 22 MINS
+journeyTime | - | J32 19 mins / J34 25 mins / J36 32 mins
+journeyTime | - | J32 22 MINS / J34 28 MINS
+journeyTime | - | J32 3 mins / J34 9 mins / J35A 14 mins
+journeyTime | - | J32 4 mins / J28 28 mins / J25 44 mins
+journeyTime | - | J32 4 mins / J34 9 mins / J35A 14 mins
+journeyTime | - | J32 6 mins / J34 12 mins / J35A 17 mins
+journeyTime | - | J32 7 MINS / J28 31 MINS
+journeyTime | - | J32 7 mins / J28 28 mins / J25 47 mins
+journeyTime | - | J32 8 mins / J34 14 mins / J36 21 mins
+journeyTime | - | J32 9 mins / J34 15 mins / J36 22 mins
+journeyTime | - | J32A 16 MINS / J29 26 MINS / J26 39 MINS
+journeyTime | - | J32A 4 MINS / J29 13 MINS / J26 26 MINS
+journeyTime | - | J33 LANCASTR / 14 MINS
+journeyTime | - | J34 23 MINS / J36 38 MINS
+journeyTime | - | J34 24 MINS / J36 38 MINS
+journeyTime | - | J34 5 MINS / J32 11 MINS
+journeyTime | - | J34 7 MINS / J32 13 MINS
+journeyTime | - | J34 8 MINS / J32 14 MINS
+journeyTime | - | J34 LANCASTR / 6 MINS
+journeyTime | - | J35A 10 mins / J40 25 mins
+journeyTime | - | J35A 3 mins / J37 8 mins / J39 16 mins
+journeyTime | - | J35A 6 mins / J37 11 mins / J39 19 mins
+journeyTime | - | J35A 7 mins / J37 12 mins / J39 20 mins
+journeyTime | - | J35A 9 mins / J37 14 mins / J40 25 mins
+journeyTime | - | J36 18 MINS / J32 51 MINS
+journeyTime | - | J36 22 MINS / J40 57 MINS
+journeyTime | - | J36 5 MINS / J32 18 MINS
+journeyTime | - | J36 7 MINS / J32 19 MINS
+journeyTime | - | J36 KENDAL / 13 MINS
+journeyTime | - | J37 13 MINS / J35 18 MINS
+journeyTime | - | J37 14 mins / J43 29 mins
+journeyTime | - | J37 15 mins / J43 30 mins
+journeyTime | - | J37 19 MINS / J36 24 MINS
+journeyTime | - | J37 22 mins / J43 36 mins
+journeyTime | - | J37 23 MINS / J36 28 MINS
+journeyTime | - | J38 7 mins / J36 15 mins / J32 28 mins
+journeyTime | - | J39 5 MINS / J42 11 MINS
+journeyTime | - | J39 9 MINS / J42 16 MINS
+journeyTime | - | J4 12 MINS / J9 38 MINS / J10 43 MINS
+journeyTime | - | J4 16 MINS / J8 35 MINS / J10 43 MINS
+journeyTime | - | J4 4 MINS / J3 6 MINS / J1 16 MINS
+journeyTime | - | J4 4 MINS / J5 5 MINS
+journeyTime | - | J4 4 MINS / J5 6 MINS
+journeyTime | - | J4 5 MINS / J4A 7 MINS
+journeyTime | - | J4 5 MINS / J4A 8 MINS
+journeyTime | - | J4 5 MINS / J9 31 MINS
+journeyTime | - | J4 5 MINS / J9 32 MINS
+journeyTime | - | J4 6 MINS / J3 10 MINS / J2 13 MINS
+journeyTime | - | J4 6 MINS / J3 8 MINS
+journeyTime | - | J4 6 MINS / J3 9 MINS
+journeyTime | - | J4 6 MINS / J3 9 MINS / J2 13 MINS
+journeyTime | - | J4 6 mins / J2 13 mins
+journeyTime | - | J4 7 MINS / J4A 9 MINS
+journeyTime | - | J4 8 MINS / J9 35 MINS
+journeyTime | - | J4 8 mins / J3 12 mins
+journeyTime | - | J40 12 MINS / J45 40 MINS
+journeyTime | - | J40 16 MINS / J45 44 MINS
+journeyTime | - | J40 19 MINS / J36 54 MINS / J34 69 MINS
+journeyTime | - | J40 20 MINS / J36 54 MINS / J34 69 MINS
+journeyTime | - | J40 36 MINS / J43 54 MINS / J45 64 MINS
+journeyTime | - | J41 25 MINS / J44 36 MINS / J49 57 MINS
+journeyTime | - | J41 4 MINS / J35 23 MINS
+journeyTime | - | J41 6 MINS / J35 25 MINS
+journeyTime | - | J42 11 MINS / J40 15 MINS
+journeyTime | - | J42 3 MINS / J40 8 MINS
+journeyTime | - | J42 5 MINS / J40 9 MINS
+journeyTime | - | J42 5 mins / J44 8 mins / J46 12 mins
+journeyTime | - | J42 6 MINS / J40 10 MINS
+journeyTime | - | J42 7 MINS / J40 12 MINS
+journeyTime | - | J42 8 MINS / J40 12 MINS
+journeyTime | - | J43 11 MINS / J41 19 MINS
+journeyTime | - | J43 12 MINS / J41 19 MINS
+journeyTime | - | J43 17 MINS / J41 25 MINS
+journeyTime | - | J43 18 MINS / J41 25 MINS
+journeyTime | - | J43 21 MINS / J41 28 MINS
+journeyTime | - | J43 21 MINS / J41 29 MINS
+journeyTime | - | J43 5 MINS / J41 12 MINS
+journeyTime | - | J43 5 MINS / J49 27 MINS
+journeyTime | - | J43 5 MINS / J49 28 MINS
+journeyTime | - | J43 7 MINS / J49 30 MINS
+journeyTime | - | J43 8 MINS / J41 16 MINS
+journeyTime | - | J46 8 MINS / A1M 13 MINS
+journeyTime | - | J49 11 MINS / J57 40 MINS
+journeyTime | - | J49 12 MINS / J57 40 MINS
+journeyTime | - | J49 15 MINS / J57 43 MINS
+journeyTime | - | J49 18 MINS / J57 47 MINS
+journeyTime | - | J49 19 MINS / J57 46 MINS
+journeyTime | - | J49 5 MINS / J43 29 MINS
+journeyTime | - | J49 6 MINS / J57 36 MINS
+journeyTime | - | J49 7 MINS / J57 35 MINS
+journeyTime | - | J4A 24 MINS / J1 38 MINS
+journeyTime | - | J4A 7 mins / J2 18 mins
+journeyTime | - | J5 10 MINS / J4A 15 MINS
+journeyTime | - | J5 11 MINS / J4A 16 MINS
+journeyTime | - | J5 14 mins / J6 19 mins / J7 24 mins
+journeyTime | - | J5 15 mins / J6 19 mins / J7 24 mins
+journeyTime | - | J5 22 MINS / J4 29 MINS / J1A 39 MINS
+journeyTime | - | J5 4 MINS / J7 7 MINS / J12 20 MINS
+journeyTime | - | J5 4 mins / J4 8 mins / J3 12 mins
+journeyTime | - | J5 5 MINS / J6 15 MINS
+journeyTime | - | J5 5 mins / J1 10 mins / J24 17 mins
+journeyTime | - | J5 5 mins / J4 9 mins / J3 12 mins
+journeyTime | - | J5 6 MINS / J3 8 MINS
+journeyTime | - | J5 6 mins / J1 11 mins / J24 18 mins
+journeyTime | - | J5 6 mins / J4 10 mins / J3 14 mins
+journeyTime | - | J5 7 mins / J1 12 mins / J24 19 mins
+journeyTime | - | J5 8 mins / J4 12 mins / J3 15 mins
+journeyTime | - | J55 30 MINS / J62 46 MINS
+journeyTime | - | J55 31 MINS / J62 47 MINS
+journeyTime | - | J55 4 MINS / J62 20 MINS
+journeyTime | - | J55 9 MINS / J62 25 MINS
+journeyTime | - | J6 22 mins
+journeyTime | - | J6 23 mins
+journeyTime | - | J6 4 MINS / J8 8 MINS
+journeyTime | - | J6 6 MINS / J5 9 MINS / J4 14 MINS
+journeyTime | - | J6 6 mins
+journeyTime | - | J6 7 MINS / J5 10 MINS / J4 15 MINS
+journeyTime | - | J6 7 MINS / J8 10 MINS
+journeyTime | - | J60 27 MINS / J62 36 MINS
+journeyTime | - | J60 28 MINS / J62 37 MINS
+journeyTime | - | J6A 10 MINS / J1 24 MINS
+journeyTime | - | J6A 6 MINS / J1 20 MINS
+journeyTime | - | J6A 9 MINS / J1 23 MINS
+journeyTime | - | J7 11 MINS / J6 16 MINS / J4 24 MINS
+journeyTime | - | J7 13 MINS / J6 17 MINS / J4 25 MINS
+journeyTime | - | J7 15 MINS / J5 41 MINS
+journeyTime | - | J7 2 MINS / J10 18 MINS
+journeyTime | - | J7 3 MINS / J5 29 MINS
+journeyTime | - | J7 4 MINS / J12 19 MINS
+journeyTime | - | J7 4 MINS / J9 12 MINS
+journeyTime | - | J7 5 MINS / J12 19 MINS
+journeyTime | - | J7 5 mins / J12 18 mins
+journeyTime | - | J7 6 MINS / J5 11 MINS / J3 12 MINS
+journeyTime | - | J7 9 MINS / J5 12 MINS / J4 13 MINS
+journeyTime | - | J7 9 mins / J9 18 mins / J10 25 mins
+journeyTime | - | J7 9 mins / J9 19 mins / J10 25 mins
+journeyTime | - | J8 11 MINS / J12 24 MINS
+journeyTime | - | J8 11 mins / J4B 22 mins
+journeyTime | - | J8 12 mins / J4B 22 mins
+journeyTime | - | J8 13 mins / J15 55 mins
+journeyTime | - | J8 14 mins / J10 22 mins / J12 37 mins
+journeyTime | - | J8 16 mins / J4B 26 mins
+journeyTime | - | J8 16 mins / J4B 27 mins
+journeyTime | - | J8 17 mins / J6 24 mins
+journeyTime | - | J8 24 MINS / J15 65 MINS
+journeyTime | - | J8 5 MINS / J6 10 MINS / J5 15 MINS
+journeyTime | - | J8 8 MINS / J15 51 MINS
+journeyTime | - | J8 9 MINS / J15 53 MINS
+journeyTime | - | J9 10 MINS / J12 26 MINS / J15 40 MINS
+journeyTime | - | J9 11 MINS / J12 26 MINS / J15 40 MINS
+journeyTime | - | J9 13 MINS / J4 41 MINS
+journeyTime | - | J9 14 MINS / J4 42 MINS
+journeyTime | - | J9 16 MINS / J12 27 MINS / J14 30 MINS
+journeyTime | - | J9 17 MINS / J12 27 MINS / J14 31 MINS
+journeyTime | - | J9 17 MINS / J4 44 MINS / J1A 55 MINS
+journeyTime | - | J9 18 MINS / J4 45 MINS / J1A 56 MINS
+journeyTime | - | J9 19 MINS / J10 22 MINS
+journeyTime | - | J9 24 mins / J10 27 mins
+journeyTime | - | J9 25 mins / J10 28 mins
+journeyTime | - | J9 3 mins / J6A 10 mins / J5 14 mins
+journeyTime | - | J9 4 MINS / J10 6 MINS
+journeyTime | - | J9 5 MINS / J10 7 MINS
+journeyTime | - | J9 7 MINS / J4 34 MINS / J1A 44 MINS
+journeyTime | - | J9 7 MINS / J4 34 MINS / J1A 45 MINS
+journeyTime | - | J9 8 MINS / J10 10 MINS
+journeyTime | - | J9 9 MINS / J10 11 MINS
+journeyTime | - | J9 9 MINS / J10 15 MINS
+journeyTime | - | M20 J4 FOR A228 / 16 MINS
+journeyTime | - | TO A1 / 19 MINS
+journeyTime | - | TO A1 / 20 MINS
+journeyTime | - | TO A1 / 27 MINS
+journeyTime | - | TO A1 / 29 MINS
+journeyTime | - | TO A1 / 30 MINS
+journeyTime | - | TO A1M / 3 MINS
+journeyTime | - | TO A1M / 6 MINS
+journeyTime | - | TO A1M / 7 MINS
+journeyTime | - | TO A1M VIA M18 / 5 MINS
+journeyTime | - | TO A1M VIA M18 / 7 MINS
+journeyTime | - | TO A1M VIA M18 S / 12 MILES / 12 MINS
+journeyTime | - | TO A66 / 14 MINS
+journeyTime | - | TO A66 / 15 MINS
+journeyTime | - | TO A66 / 24 MINS
+journeyTime | - | TO A66 / 25 MINS
+journeyTime | - | TO DOVER / 28 MINS
+journeyTime | - | TO HUMBER BRIDGE / 28 MILES / 34 MINS
+journeyTime | - | TO J1 / 6 MINS
+journeyTime | - | TO J1 FOR A4 / 7 MINS
+journeyTime | - | TO J1 FOR A4 / 8 MINS
+journeyTime | - | TO J1 NORTH CIRC / 13 MINS
+journeyTime | - | TO J1 NORTH CIRC / 15 MINS
+journeyTime | - | TO J1 NORTH CIRC / 3 MILES / 4 MINS
+journeyTime | - | TO J1 NORTH CIRC / 7 MINS
+journeyTime | - | TO J1 STOCKPORT / 6 MILES / 7 MINS
+journeyTime | - | TO J1 WEST BROM / 7 MINS
+journeyTime | - | TO J10 READING / 8 MILES / 8 MINS
+journeyTime | - | TO J10 W'HAMPTON / 19 MILES / 30 MINS
+journeyTime | - | TO J10 W'HAMPTON / 20 MILES / 30 MINS
+journeyTime | - | TO J10 W'HAMPTON / 31 MILES / 37 MINS
+journeyTime | - | TO J10 W'HAMPTON / 31 MILES / 38 MINS
+journeyTime | - | TO J11 BANBURY / 12 MILES / 12 MINS
+journeyTime | - | TO J11 CHELT / 10 MINS
+journeyTime | - | TO J11 LUTON / 13 MILES / 15 MINS
+journeyTime | - | TO J12 CAMBRIDGE / 35 MILES / 36 MINS
+journeyTime | - | TO J12 RUNCORN / 13 MINS
+journeyTime | - | TO J12 RUNCORN / 14 MINS
+journeyTime | - | TO J13 STAINES / 6 MILES / 7 MINS
+journeyTime | - | TO J14 / 10 MINS
+journeyTime | - | TO J14 / 4 MINS
+journeyTime | - | TO J14 / 5 MINS
+journeyTime | - | TO J14 M'KEYNES / 16 MILES / 16 MINS
+journeyTime | - | TO J14 STAFFORD / 15 MINS
+journeyTime | - | TO J15 / 1 MILES / 2 MINS
+journeyTime | - | TO J15 / 22 MINS
+journeyTime | - | TO J15 NORTHAMPTON / 18 MILES / 18 MINS
+journeyTime | - | TO J15 NORTHAMPTON / 18 MILES / 19 MINS
+journeyTime | - | TO J15 STOKE / 5 MINS
+journeyTime | - | TO J18 / 9 MINS
+journeyTime | - | TO J19 BRISTOL / 40 MILES / 42 MINS
+journeyTime | - | TO J19 MIDDLETON / 11 MILES / 13 MINS
+journeyTime | - | TO J1A (M25) / 4 MINS
+journeyTime | - | TO J2 COVENTRY / 14 MILES / 16 MINS
+journeyTime | - | TO J2 COVENTRY / 9 MINS
+journeyTime | - | TO J2 DUDLEY / 8 MINS
+journeyTime | - | TO J21 FOR A1 / 15 MILES / 16 MINS
+journeyTime | - | TO J21 FOR A1 / 16 MILES / 17 MINS
+journeyTime | - | TO J22 / 50 MINS
+journeyTime | - | TO J24 NOTTINGHAM / 34 MILES / 35 MINS
+journeyTime | - | TO J25 TAUNT / 35 MINS
+journeyTime | - | TO J25 TAUNTON / 16 MILES / 18 MINS
+journeyTime | - | TO J26 LIVERPOOL / 16 MILES / 26 MINS
+journeyTime | - | TO J26 NOTTINGHAM / 10 MILES / 11 MINS
+journeyTime | - | TO J26 NOTTINGHAM / 11 MILES / 11 MINS
+journeyTime | - | TO J27 LEEDS / 27 MILES / 30 MINS
+journeyTime | - | TO J27 LEEDS / 28 MILES / 30 MINS
+journeyTime | - | TO J29 LEEDS (C) / 13 MILES / 13 MINS
+journeyTime | - | TO J29 PRESTON / 5 MINS
+journeyTime | - | TO J3 / 3 MINS
+journeyTime | - | TO J30 EXETER / 32 MILES / 36 MINS
+journeyTime | - | TO J32 BLACKPOOL / 65 MILES / 69 MINS
+journeyTime | - | TO J33 SHEFFIELD / 29 MILES / 30 MINS
+journeyTime | - | TO J33 SHEFFIELD / 40 MILES / 45 MINS
+journeyTime | - | TO J35 FOR M18 / 19 MILES / 21 MINS
+journeyTime | - | TO J35 FOR M18 / 20 MILES / 21 MINS
+journeyTime | - | TO J35 FOR M18 / 27 MILES / 32 MINS
+journeyTime | - | TO J4 FOR M42 / 21 MINS
+journeyTime | - | TO J4 SCUNTHORPE / 8 MILES / 9 MINS
+journeyTime | - | TO J4 SHIRLEY / 7 MINS
+journeyTime | - | TO J4 SHIRLEY / 8 MINS
+journeyTime | - | TO J40 PENRITH / 34 MILES / 37 MINS
+journeyTime | - | TO J43 CARLISLE / 19 MILES / 19 MINS
+journeyTime | - | TO J43 CARLISLE / 20 MILES / 22 MINS
+journeyTime | - | TO J43 LEEDS / 29 MILES / 29 MINS
+journeyTime | - | TO J43 LEEDS / 48 MILES / 47 MINS
+journeyTime | - | TO J45 / 12 MINS
+journeyTime | - | TO J45 FOR A74M / 4 MINS
+journeyTime | - | TO J45 FOR A74M / 7 MINS
+journeyTime | - | TO J46 / 3 MINS
+journeyTime | - | TO J49 DISHFORTH / 34 MILES / 33 MINS
+journeyTime | - | TO J49 DISHFORTH / 34 MILES / 34 MINS
+journeyTime | - | TO J49 DISHFORTH / 4 MINS
+journeyTime | - | TO J49 DISHFORTH / 5 MINS
+journeyTime | - | TO J4A FOR M42 / 12 MINS
+journeyTime | - | TO J5 BOLTON / 14 MINS
+journeyTime | - | TO J5 SOLIHULL / 6 MILES / 7 MINS
+journeyTime | - | TO J5 TELFORD / 8 MILES / 9 MINS
+journeyTime | - | TO J53 IPSWICH / 37 MILES / 39 MINS
+journeyTime | - | TO J59 DARLINGTON / 6 MILES / 7 MINS
+journeyTime | - | TO J6 / 10 MINS
+journeyTime | - | TO J6 / 22 MINS
+journeyTime | - | TO J6 / 23 MINS
+journeyTime | - | TO J6 / 8 MINS
+journeyTime | - | TO J6 / 9 MINS
+journeyTime | - | TO J62 / 12 MINS
+journeyTime | - | TO J62 / 15 MINS
+journeyTime | - | TO J62 / 5 MINS
+journeyTime | - | TO J62 DURHAM / 28 MILES / 29 MINS
+journeyTime | - | TO J62 FELIXSTOWE / 8 MILES / 10 MINS
+journeyTime | - | TO J62 FELIXSTOWE / 8 MILES / 9 MINS
+journeyTime | - | TO J65 FOR A194M / 59 MILES / 59 MINS
+journeyTime | - | TO J65 FOR A194M / 60 MILES / 59 MINS
+journeyTime | - | TO J65 GATESHEAD / 20 MILES / 21 MINS
+journeyTime | - | TO J7 FOR M62 / 7 MILES / 9 MINS
+journeyTime | - | TO J7 FOR M62 / 8 MILES / 9 MINS
+journeyTime | - | TO J7 MAIDSTONE / 31 MINS
+journeyTime | - | TO J7 WORCESTER / 14 MILES / 14 MINS
+journeyTime | - | TO J7 WORCESTER / 14 MILES / 15 MINS
+journeyTime | - | TO J77 FOR A696 / 12 MILES / 15 MINS
+journeyTime | - | TO J77 FOR A696 / 12 MILES / 16 MINS
+journeyTime | - | TO J8 / 9 MINS
+journeyTime | - | TO J8 FOR M50 / 26 MINS
+journeyTime | - | TO J9 ASHFORD / 14 MINS
+journeyTime | - | TO J9 ASHFORD / 15 MINS
+journeyTime | - | TO J9 OXFORD / 36 MILES / 33 MINS
+journeyTime | - | TO J9 OXFORD / 36 MILES / 34 MINS
+journeyTime | - | TO J9 TEWKS' / 9 MINS
+journeyTime | - | TO M1 / 10 MILES / 10 MINS
+journeyTime | - | TO M1 / 4 MINS
+journeyTime | - | TO M1 / 9 MILES / 9 MINS
+journeyTime | - | TO M1 J23A VIA A42 / 14 MILES / 15 MINS
+journeyTime | - | TO M1 VIA A42 / 15 MILES / 15 MINS
+journeyTime | - | TO M1 VIA M69 / 17 MILES / 17 MINS
+journeyTime | - | TO M1/A14 / 25 MILES / 26 MINS
+journeyTime | - | TO M1/A14 / 4 MINS
+journeyTime | - | TO M1/M6 / 31 MILES / 33 MINS
+journeyTime | - | TO M1/M6 / 33 MINS
+journeyTime | - | TO M18 / 26 MILES / 27 MINS
+journeyTime | - | TO M180 VIA M18 / 8 MILES / 9 MINS
+journeyTime | - | TO M2 J2 / 9 MINS
+journeyTime | - | TO M20 / VIA M25 N 91 MINS
+journeyTime | - | TO M20 J9 ASHF'D / 39 MINS
+journeyTime | - | TO M25 / 10 MINS
+journeyTime | - | TO M25 / 4 MINS
+journeyTime | - | TO M25 / 6 MINS
+journeyTime | - | TO M25 J2 / 5 MINS
+journeyTime | - | TO M40 VIA A46 / 18 MILES / 22 MINS
+journeyTime | - | TO M5 / 10 MINS
+journeyTime | - | TO M5 / 3 MINS
+journeyTime | - | TO M5 / 5 MINS
+journeyTime | - | TO M5 / 7 MINS
+journeyTime | - | TO M5 / 9 MINS
+journeyTime | - | TO M56 J12 / 16 MINS
+journeyTime | - | TO M6 / 8 MINS
+journeyTime | - | TO M6 J8 (M5) / 14 MINS
+journeyTime | - | TO M6 J8 (M5) / 19 MILES / 25 MINS
+journeyTime | - | TO M6 J8 (M5) / 19 MILES / 26 MINS
+journeyTime | - | TO M6 J9 / VIA M42/M5 51 MINS / VIA M42/M6 53 MINS
+journeyTime | - | TO M6 J9 / VIA M42/M6 41 MINS / VIA M42/M5 39 MINS
+journeyTime | - | TO M6 VIA M69 / 17 MILES / 17 MINS
+journeyTime | - | TO M6 VIA M69 / 7 MILES / 8 MINS
+journeyTime | - | TO M6 VIA M69 / 8 MILES / 8 MINS
+journeyTime | - | TO M60 / 2 MILES / 4 MINS
+journeyTime | - | TO M60 / 20 MINS
+journeyTime | - | TO M60 / 3 MINS
+journeyTime | - | TO M60 / 4 MINS
+journeyTime | - | TO M62 J29 / 12 MINS
+journeyTime | - | TO M66 / VIA M60 W 32 MINS / VIA M60 E 26 MINS
+journeyTime | - | TO M66 / VIA M60 W 34 MINS / VIA M60 E 27 MINS
+journeyTime | - | TO M67 / VIA M60 S 24 MINS / VIA M60 N 25 MINS
+journeyTime | - | TO M67 / VIA M60 S 26 MINS / VIA M60 N 26 MINS
+journeyTime | - | To J1 / for M25 / 10 miles / 10 mins
+journeyTime | - | To J1 / for M25 / 11 miles / 11 mins
+journeyTime | - | To J10 / Crawley / 7 miles / 8 mins
+journeyTime | - | To J10 / Crawley / 8 miles / 9 mins
+journeyTime | - | To J10 / Tamworth / 6 miles / 7 mins
+journeyTime | - | To J12 / Cannock / 10 miles / 11 mins
+journeyTime | - | To J14 / Milt' Keynes / 11 miles / 13 mins
+journeyTime | - | To J20 / for A627M / 21 miles / 23 mins
+journeyTime | - | To J21 / Leicester / 22 miles / 23 mins
+journeyTime | - | To J25 / Wigan / 3 miles / 4 mins
+journeyTime | - | To J32 / for M18 / 2 miles / 2 mins
+journeyTime | - | To J6 / Basingstoke / 12 miles / 13 mins
+journeyTime | - | To J6 / Worcester / 6 miles / 7 mins
+journeyTime | - | To J7 / 3 mins
+journeyTime | - | To J7 / Walsall / 23 miles / 29 mins
+journeyTime | - | To J8 / Reigate / 6 miles / 6 mins
+journeyTime | - | To J8 / Reigate / 6 miles / 7 mins
+journeyTime | - | To M42 / 2 mins
+journeyTime | - | To M5 / 12 mins
+queue | - | QUEUE / ON SLIP ROAD
+queue | - | Queue / on slip road
+queue | queue | QUEUE / AFTER JCT
+queue | queue | QUEUE / AHEAD
+queue | queue | QUEUE / CAUTION
+queue | queue | Queue / after Jct[hca1]
+queue | queue | Queue / ahead[hca1]
+roadworks | - | A14 J36 TO J23 / SIGNAL DISRUPTION / DUE TO VANDALISM
+roadworks | - | Lane closure / ahead
+roadworks | - | M6 J12-J13 / Tech repairs / in progress
+roadworks | - | M6 J13-J12 / Tech repairs / in progress
+roadworks | - | M6 J17-J18 / TECH REPAIRS / IN PROGRESS
+roadworks | - | M6 J18-J17 / TECH REPAIRS / IN PROGRESS
+roadworks | - | M6 J2-J3 / TECH REPAIRS / IN PROGRESS
+roadworks | - | M6 J3-J2 / TECH REPAIRS / IN PROGRESS
+roadworks | - | M62 J11-J12 / TECH REPAIRS / IN PROGRESS
+roadworks | - | M62 J12-J11 / TECH REPAIRS / IN PROGRESS
+roadworks | - | SIGNAL / UNDER TEST
+roadworks | - | SPEED LIMIT / IN FORCE / FOR SYSTEM / TEST
+roadworks | - | TAKE EXTRA / CARE / THROUGH / ROAD WORKS
+roadworks | - | UNEVEN ROAD / SURFACE / TAKE EXTRA / CARE
+roadworks | - | WORKFORCE IN / ROAD - SLOW
+roadworks | - | Workforce in / road
+slow | slow | A14 J55-J54 / congestion
+slow | slow | CONGESTION / AFTER JCT
+slow | slow | CONGESTION / CAUTION
+slow | slow | Congestion / after Jct
+slow | slow | Congestion / caution
+slow | slow | M25 J7-J5 / CONGESTION
+slow | slow | M6 J18-J21 / CONGESTION
+slow | slow | M67 J2-J1 / CONGESTION
+slow | slow | SLOW DOWN / [hca2]
+unread | - | [hcd2]
+unread | - | [hcd4]600 yards
+unread | - | [hcd4]800 yards
+unread | - | [hcd6]
+weather | - | SALT / SPREADING
+weather | - | SURFACE / WATER - SLOW
+weather | slow | FOG / SLOW DOWN

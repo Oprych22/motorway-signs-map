@@ -1,0 +1,11 @@
+.env
+.env.*
+node_modules/
+cdk.out*/
+coverage/
+__pycache__/
+web/dist/
+.local/
+
+# Brainstorming mockups and plan ledgers (superpowers), local only
+.superpowers/

@@ -1,0 +1,141 @@
+name: CI
+
+# Pull requests: checks and browser tests only, with no way into AWS.
+# Push to master: the same, then staging, then the browser tests that suit a real site there.
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+# A push to master holds staging from its deploy to the end of its browser tests on it, so that a newer push never
+# deploys under them and a commit is never judged on another one's page. A run waiting for its turn is replaced by a
+# newer one: only the newest commit goes to staging. Pull requests run side by side.
+concurrency:
+  group: ${{ github.event_name == 'push' && 'staging' || format('pull-request-{0}', github.run_id) }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run synth
+        env:
+          ALERT_EMAIL: ci@example.com
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    # The browsers with the system libraries they need. The version is that of @playwright/test in package-lock.json.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe
+      options: --user 1001 --ipc=host
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Browser tests
+        run: npm run e2e
+      # Recordings of the tests that failed. Open one with: npx playwright show-trace <file>
+      - name: What went wrong
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-tests
+          path: .local/e2e/results
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
+
+  deploy-staging:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master' && github.repository_id == '1498328172' # the private repo that deploys
+    needs: [check, browser]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: deploy-staging
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Stacks
+        run: |
+          stacks=$(npx tsx --eval "import { stacksOf, staging } from './infra/config.ts'; console.log(stacksOf(staging).join(' '))")
+          echo "STACKS=$stacks" >> "$GITHUB_ENV"
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.STAGING_ROLE_ARN }}
+          aws-region: eu-north-1
+      - name: Diff
+        run: |
+          read -ra stacks <<< "$STACKS"
+          npx cdk diff "${stacks[@]}"
+      - name: Deploy
+        run: |
+          read -ra stacks <<< "$STACKS"
+          npx cdk deploy "${stacks[@]}" --require-approval never
+      - name: Page
+        run: scripts/deploy-site.sh staging
+      - name: Smoke test
+        run: scripts/smoke.sh staging
+        env:
+          SITE_PASSWORD: ${{ secrets.STAGING_SITE_PASSWORD }}
+
+  # A job of its own, so that the browsers never run beside the keys to AWS. If it fails, production refuses the commit.
+  browser-staging:
+    needs: deploy-staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe
+      options: --user 1001 --ipc=host
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Address
+        run: |
+          domain=$(npx tsx --eval "import { staging } from './infra/config.ts'; console.log(staging.site?.domain ?? '')")
+          [ -n "$domain" ]
+          echo "SITE_URL=https://$domain" >> "$GITHUB_ENV"
+      # Nothing of this is uploaded, and playwright.config.ts records no traces here: they would hold the password.
+      - name: Browser tests on staging
+        run: npm run e2e -- --grep @deployed
+        env:
+          SITE_PASSWORD: ${{ secrets.STAGING_SITE_PASSWORD }}

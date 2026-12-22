@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Motorway signs: what England's roadside signs say now</title>
+    <meta name="description" content="A live map of about 3,900 electronic signs on England's motorways and main roads: what each one says, where the queues and closures are, and how the day went." />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#1F4E9C" />
+    <script src="/theme.js"></script>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <header>
+      <svg class="mark" viewBox="0 0 30 20" aria-hidden="true">
+        <rect width="30" height="20" rx="2" fill="#6E747A" />
+        <rect x="2" y="2" width="26" height="16" fill="#111111" />
+        <path d="M6 7h18M6 13h12" stroke="#FFB21E" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0 3" />
+      </svg>
+      <h1>Motorway signs</h1>
+      <button type="button" id="menu" aria-label="Pages" aria-controls="pages" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+      </button>
+      <nav id="pages" aria-label="Pages">
+        <a href="/" aria-current="page">Map</a>
+        <a href="/problem-areas.html" id="to-areas" hidden>Problem areas</a>
+        <a href="/about.html">About</a>
+      </nav>
+      <p id="recorded" hidden>Recorded signs, not live</p>
+      <p id="age"></p>
+      <p id="traffic-age" hidden></p>
+      <button type="button" id="theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="moon" d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z" />
+          <path class="sun" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+        </svg>
+      </button>
+      <p id="spoken" role="status"></p>
+    </header>
+    <main>
+      <div id="map"></div>
+      <!-- What the map is, for whoever has no JavaScript: some people, and most of the programs that read pages for search and AI. -->
+      <noscript>
+        <div class="plain">
+          <h2>What this map shows</h2>
+          <p class="switched-off">The map itself needs JavaScript, which this browser has switched off.</p>
+          <p>Motorway signs is a map of the electronic signs on England's motorways and other main roads, with the words that each one is showing. There are about 3,900 of them.</p>
+          <p>The signs are read every minute from National Highways, which sends out changes about every five minutes. Zoom in on a place to see each sign beside its own carriageway, and pick one to read its board and when it was set. Emergency refuge areas and phones beside the road are there too.</p>
+          <p>The map also shows what the signs say about the traffic on the motorways and the A14. A solid red line is a queue, a dashed one is slow traffic and a hatched one is a closed road. Closures come from National Highways too, and floods from the Environment Agency.</p>
+          <p>You can also replay what the signs said, back to 18 December 2026. The page of <a href="/problem-areas.html">problem areas</a> lists the stretches that queue most, and when.</p>
+          <p>The signs cover England only, and some messages are left out by National Highways. Do not use the map while driving: follow the signs on the road. <a href="/about.html">About this map</a> has its sources, its limits and answers to common questions.</p>
+        </div>
+      </noscript>
+      <p id="trouble" role="alert" hidden></p>
+      <section id="panel" tabindex="-1" aria-labelledby="panel-heading" aria-describedby="panel-board panel-place panel-when" hidden>
+        <!-- A long stretch card scrolls: a keyboard must be able to reach it. -->
+        <div id="sign" tabindex="0"></div>
+        <button type="button" id="close" aria-label="Close this sign">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" /></svg>
+        </button>
+      </section>
+      <div class="zoom">
+        <button type="button" id="zoom-in" aria-label="Zoom in">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M10 3v14" /></svg>
+        </button>
+        <button type="button" id="zoom-out" aria-label="Zoom out">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14" /></svg>
+        </button>
+        <button type="button" id="past" aria-label="Replay a past moment" aria-controls="timebar" aria-expanded="false" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" /><path d="M10 5v5.5l3.5 2" /></svg>
+        </button>
+      </div>
+      <section id="timebar" aria-label="Replay" hidden></section>
+      <div id="card" aria-hidden="true" hidden></div>
+      <p id="aimed" class="spoken" role="status"></p>
+      <section id="sheet" data-at="peek" aria-labelledby="heading">
+        <div id="grip">
+          <button type="button" id="handle" aria-controls="boards" aria-expanded="false"></button>
+          <h2 id="heading">Loading the signs</h2>
+        </div>
+        <div id="boards" tabindex="0" role="region" aria-label="Boards">
+          <label id="features" hidden>
+            <input type="checkbox" checked />
+            <span>
+              <span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0.5 9.5L3 3.5H9L11.5 9.5Z" /></svg> Refuge areas</span> and
+              <span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.6 3.2C1.4 4.6 4.6 10.2 7.6 10.2L9.6 8.4L7.9 6.9L6.8 7.5C6 7.1 5 5.6 4.9 4.8L5.8 3.9L4.8 1.9Z" /></svg> phones</span>
+            </span>
+          </label>
+          <label id="works" hidden>
+            <input type="checkbox" checked />
+            <span>
+              Local roadworks:
+              <span><svg viewBox="0 0 12 12" aria-hidden="true"><path fill-rule="evenodd" d="M6 0.5a5.5 5.5 0 1 0 0 11a5.5 5.5 0 1 0 0 -11ZM2.6 4.9H9.4V7.1H2.6Z" /></svg> closed,</span>
+              <span><svg viewBox="0 0 12 12" aria-hidden="true"><path fill-rule="evenodd" d="M3 0.5H9V11.5H3ZM6 1.3a1.3 1.3 0 1 0 0 2.6a1.3 1.3 0 1 0 0 -2.6ZM6 4.7a1.3 1.3 0 1 0 0 2.6a1.3 1.3 0 1 0 0 -2.6ZM6 8.1a1.3 1.3 0 1 0 0 2.6a1.3 1.3 0 1 0 0 -2.6Z" /></svg> lights,</span>
+              <span><svg viewBox="0 0 12 12" aria-hidden="true"><path fill-rule="evenodd" d="M6 0.5a3.9 3.9 0 1 0 0 7.8a3.9 3.9 0 1 0 0 -7.8ZM4 3.7H8V5.1H4Z" /><path d="M5.2 7.5H6.8V11.8H5.2Z" /></svg> stop and go,</span>
+              <span><svg viewBox="0 0 12 12" aria-hidden="true"><path fill-rule="evenodd" d="M1.2 1.5H6.2V3.5H4.7V11.5H2.7V3.5H1.2ZM8.3 0.5H10.3V11.5H8.3Z" /></svg> lane closed</span>
+            </span>
+          </label>
+          <!-- Safari forgets that a list without bullets is one, unless it is told. -->
+          <ol id="holdups" role="list" hidden></ol>
+          <div id="summary" hidden></div>
+          <p>Signs cover England only.<span id="which" hidden> These are the newest messages, without journey times.</span></p>
+          <ol id="newest" role="list"></ol>
+          <p id="more" hidden>Zoom in to see the rest.</p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>Powered by National Highways' Transport Data Feeds</span>
+      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+      <a href="https://bromputers.co.uk">Website built and run by Bromputers</a>
+    </footer>
+    <script src="/supported.js"></script>
+  </body>
+</html>

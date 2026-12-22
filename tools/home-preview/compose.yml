@@ -1,0 +1,36 @@
+# The map on the home network, for trying it on real devices, on port 8121.
+# Temporary: stops in stage 2, Task 8. Never put a tunnel in front of it, it shows recorded signs.
+#
+#   start, or show a new build:  PREVIEW_ADDR=<this computer's home address> npm run home-preview
+#   (without PREVIEW_ADDR only this computer can open it)
+#   stop for good:               docker compose -p motorway-signs-preview down
+name: motorway-signs-preview
+services:
+  web:
+    image: nginx:alpine
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/var/cache/nginx, /run]
+    ports: ['${PREVIEW_ADDR:-127.0.0.1}:8121:80']
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ../../web/dist:/site/page:ro
+      - ../../.local/live:/site/live:ro
+      - ../../data/diversions:/site/diversions:ro
+      # Real days, made by `npm run history -- build`; empty without.
+      - ../../.local/history:/site/history:ro
+      - ${HOME}/.cache/signs-osm/tiles/${TILES:?start it with npm run home-preview}:/site/tiles/${TILES:?start it with npm run home-preview}:ro
+    logging: { driver: json-file, options: { max-size: 5m, max-file: '2' } }
+  # Plays two recordings in turn, so that boards change and the page stays up to date.
+  replay:
+    image: nginx:alpine # only for its shell: one image instead of two
+    restart: unless-stopped
+    user: '1000:1000' # the owner of the folder
+    read_only: true
+    network_mode: none
+    init: true
+    entrypoint: [sh, /replay.sh]
+    volumes:
+      - ./replay.sh:/replay.sh:ro
+      - ../../.local/live:/live
+    logging: { driver: json-file, options: { max-size: 1m, max-file: '1' } }
